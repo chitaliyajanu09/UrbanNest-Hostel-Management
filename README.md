@@ -1,46 +1,159 @@
-# UrbanNest Hostel Management System
+🏨 UrbanNest Hostel Management System
 
-A Spring Boot 3 + Java 17 starter project for hostel management.
+📌 About the Project
 
-## Included in this version
-- Public home page, student registration and login
-- Spring Security authentication with BCrypt password hashing
-- Role-based access rules (`STUDENT`, `ADMIN`)
-- Student dashboard and responsive beige/brown UI
-- Password show/hide eye icon on login, password and confirm password
-- Student/parent mobile number fields
-- Admin-only registered-account list
-- Starter pages for Rooms, Mess, Library & Study, Fees and Complaints
-- MySQL/JPA persistence
+UrbanNest Hostel Management System is a web-based application developed to simplify and manage hostel activities digitally. It provides a centralized platform for students, administrators, and parents to manage hostel-related services efficiently.
 
-## Requirements
-- JDK 17+
-- Eclipse IDE (with Spring Tools) or another Java IDE
-- Maven (Eclipse can use the bundled Maven)
-- MySQL Server
+The system helps reduce manual work and makes hostel management easier, faster, and more organized.
 
-## Setup in Eclipse
-1. Extract the ZIP.
-2. Open Eclipse → **File → Import → Maven → Existing Maven Projects**.
-3. Select the extracted `UrbanNest-Hostel-Management` folder and finish.
-4. Start MySQL Server.
-5. Open `src/main/resources/application.properties` and replace `YOUR_MYSQL_PASSWORD` with your MySQL root password. If your MySQL username is not `root`, update it too.
-6. Right-click `UrbanNestApplication.java` → **Run As → Spring Boot App** (or Java Application).
-7. Open `http://localhost:8080`.
+🎯 Project Objectives
 
-The database `urbannest_db` is created automatically if the MySQL user has permission.
+- Manage student information.
+- Manage hostel rooms and room allocation.
+- Maintain fee records.
+- Manage library books and book issuing.
+- Display mess menu information.
+- Submit and manage student complaints.
+- Apply for leave and manage leave approvals.
+- Manage laundry services.
+- Provide a separate Parent Panel.
 
-## First admin account
-Public registration intentionally creates `STUDENT` accounts only. For a development admin account, register normally, then update that account's `role` in MySQL:
+ 🛠️ Technologies Used
 
-```sql
-USE urbannest_db;
-UPDATE hostel_users SET role='ADMIN' WHERE email='your-admin-email@example.com';
-```
-Log out and log in again so the new role is loaded.
+| Technology | Purpose |
+|---|---|
+| Java | Backend Programming |
+| Spring Boot | Backend Framework |
+| Spring MVC | Web Application Development |
+| Spring Data JPA | Database Operations |
+| Hibernate | ORM |
+| MySQL | Database |
+| HTML | Frontend Structure |
+| CSS | Frontend Styling |
+| JavaScript | Frontend Interactivity |
+| Thymeleaf | Dynamic Web Pages |
+| Maven | Project Management |
+| Eclipse IDE | Development Environment |
 
-## SMS notifications
-The project stores student and parent mobile numbers, but live SMS sending is **not activated**. To send real SMS, choose an India-supported SMS provider, complete its account/KYC and DLT requirements, then add credentials and an SMS service integration. Never put API keys in source control. SMS provider charges may apply.
+ 👥 User Roles
 
-## Important scope note
-The Rooms, Mess, Library, Fees and Complaints links currently open polished starter pages. Their database workflows (allocation, fee transactions, complaint status, menus, etc.) are the next implementation phase; they are not represented as completed business logic in this starter ZIP.
+ 1. Admin Panel
+- Dashboard
+- Student Management
+- Parent Management
+- Room Management
+- Library Management
+- Mess Management
+- Fee Management
+- Complaint Management
+- Leave Approval
+- Laundry Management
+
+2. Student Panel
+- Student Dashboard
+- My Room
+- Fee Details
+- Mess Menu
+- Library
+- Laundry Service
+- Complaint Submission
+- Leave Application
+- Profile Management
+
+ 3. Parent Panel
+- Parent Login
+- View Linked Student Information
+- View Pending Leave Applications
+- Approve or Reject Leave Applications
+- Logout
+
+🗄️ Database
+
+Database Name: hostel_management
+
+The project uses MySQL for storing and managing application data.
+
+Main database entities:
+
+- User
+- ParentAccount
+- Room
+- Fee
+- Complaint
+- LeaveRequest
+- LaundryOrder
+- Book
+- IssuedBook
+- MessMenu
+
+⚙️ Installation and Setup
+
+Step 1: Clone the Repository
+
+bash
+git clone https://github.com/YOUR-USERNAME/UrbanNest-Hostel-Management.git
+
+
+Step 2: Open Project
+
+- Open Eclipse IDE.
+- Select File → Import.
+- Select Existing Maven Projects.
+- Choose the downloaded project folder.
+- Click Finish.
+
+Step 3: Create MySQL Database
+
+Open MySQL and execute:
+
+sql
+CREATE DATABASE hostel_management;
+
+Step 4: Configure Database
+
+Update your database username and password in:
+
+src/main/resources/application.properties
+
+Use your own MySQL credentials.
+
+Step 5: Run the Application
+
+- Open the main Spring Boot application class.
+- Right-click on the file.
+- Select Run As → Spring Boot App.
+
+Open the application in your browser using the configured localhost port.
+
+📂 Project Structure
+
+
+UrbanNest-Hostel-Management/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/hostel/
+│   │   │       ├── controller/
+│   │   │       ├── entity/
+│   │   │       ├── repository/
+│   │   │       ├── service/
+│   │   │       └── config/
+│   │   │
+│   │   └── resources/
+│   │       ├── templates/
+│   │       ├── static/
+│   │       └── application.properties
+│   │
+├── pom.xml
+└── README.md
+
+👩‍💻 Developer
+
+Project Name: UrbanNest Hostel Management System
+
+Developed By: Janu Chitaliya
+
+📄 License
+
+This project is developed for educational and academic purposes.
