@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanNest | Admin Dashboard</title>
+
+
+<link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+<link rel="stylesheet" th:href="@{/css/sidebar-layout.css}">
+</head>
+
+<body class="un-admin-shell">
+
+<!-- SIDEBAR -->
+
+<div th:replace="~{fragments/admin-sidebar :: adminSidebar('dashboard')}"></div>
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+<!-- HEADER -->
+<header class="top-header">
+
+    <div class="header-title">
+        <h1>Admin Dashboard</h1>
+
+        <p>
+            Welcome back,
+            <strong th:text="${userName}">Admin</strong>
+        </p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="profile-icon">A</div>
+    </div>
+
+</header>
+
+<!-- STAT CARDS -->
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">👨‍🎓</div>
+
+        <div>
+            <p>Total Students</p>
+            <h2 th:text="${totalStudents}">0</h2>
+            <span>Registered students</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🛏️</div>
+
+        <div>
+            <p>Total Rooms</p>
+            <h2 th:text="${totalRooms}">0</h2>
+            <span>Hostel rooms</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📚</div>
+
+        <div>
+            <p>Total Books</p>
+            <h2 th:text="${totalBooks}">0</h2>
+            <span>Library books</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📝</div>
+
+        <div>
+            <p>Complaints</p>
+            <h2>0</h2>
+            <span>Pending complaints</span>
+        </div>
+    </div>
+
+</section>
+
+<!-- MANAGEMENT MODULES -->
+<section class="section-header">
+
+    <div>
+        <h2>Management Modules</h2>
+        <p>Manage your hostel activities</p>
+    </div>
+
+</section>
+
+<section class="module-grid">
+
+    <a th:href="@{/api/admin/students}" class="module-card">
+        <div class="module-icon">👨‍🎓</div>
+
+        <div class="module-content">
+            <h3>Students</h3>
+            <p>Manage student registrations, profiles and hostel details.</p>
+        </div>
+
+        <span class="arrow">→</span>
+    </a>
+
+    <a th:href="@{/api/admin/parents}" class="module-card">
+        <div class="module-icon">👨‍👩‍👧</div>
+
+        <div class="module-content">
+            <h3>Parent Accounts</h3>
+            <p>Create parent accounts, link parents with students and manage parent details.</p>
+        </div>
+
+        <span class="arrow">→</span>
+    </a>
+
+    <a th:href="@{/api/admin/library}" class="module-card">
+        <div class="module-icon">📚</div>
+
+        <div class="module-content">
+            <h3>Library</h3>
+            <p>Add books, update books and manage issued books.</p>
+        </div>
+
+        <span class="arrow">→</span>
+    </a>
+
+    <a th:href="@{/api/admin/rooms}" class="module-card">
+        <div class="module-icon">🛏️</div>
+
+        <div class="module-content">
+            <h3>Rooms</h3>
+            <p>Manage rooms, occupancy and room allocation.</p>
+        </div>
+
+        <span class="arrow">→</span>
+    </a>
+
+    <a th:href="@{/api/admin/mess}" class="module-card">
+        <div class="module-icon">🍽️</div>
+
+        <div class="module-content">
+            <h3>Mess</h3>
+            <p>Manage mess menu, meals and student food services.</p>
+        </div>
+
+        <span class="arrow">→</span>
+    </a>
+
+    <a th:href="@{/api/admin/fees}" class="module-card">
+        <div class="module-icon">💰</div>
+
+        <div class="module-content">
+            <h3>Fees</h3>
+            <p>Manage hostel fees and payment records.</p>
+        </div>
+
+        <span class="arrow">→</span>
+    </a>
+
+    <a th:href="@{/api/admin/laundry}" class="module-card">
+        <div class="module-icon">🧺</div>
+
+        <div class="module-content">
+            <h3>Laundry Management</h3>
+            <p>View laundry orders, bills and payment status.</p>
+        </div>
+
+        <span class="arrow">→</span>
+    </a>
+
+    <a th:href="@{/api/admin/complaints}" class="module-card">
+        <div class="module-icon">📝</div>
+
+        <div class="module-content">
+            <h3>Complaints</h3>
+            <p>View and manage student complaints.</p>
+        </div>
+
+        <span class="arrow">→</span>
+    </a>
+
+    <a th:href="@{/api/admin/leaves}" class="module-card">
+        <div class="module-icon">📋</div>
+
+        <div class="module-content">
+            <h3>Leave Approvals</h3>
+            <p>Review parent-approved student leave requests.</p>
+        </div>
+
+        <span class="arrow">→</span>
+    </a>
+
+</section>
+
+<!-- QUICK ACTIONS -->
+<section class="quick-section">
+
+    <div class="section-header">
+        <h2>Quick Actions</h2>
+        <p>Frequently used admin actions</p>
+    </div>
+
+    <div class="quick-grid">
+
+        <a th:href="@{/api/admin/library}" class="quick-card">
+            <span>➕</span>
+            <div>
+                <strong>Add Book</strong>
+                <small>Add a new library book</small>
+            </div>
+        </a>
+
+        <a th:href="@{/api/admin/students}" class="quick-card">
+            <span>👤</span>
+            <div>
+                <strong>Students</strong>
+                <small>View student records</small>
+            </div>
+        </a>
+
+        <a th:href="@{/api/admin/parents}" class="quick-card">
+            <span>👨‍👩‍👧</span>
+            <div>
+                <strong>Parent Accounts</strong>
+                <small>Create and manage parent accounts</small>
+            </div>
+        </a>
+
+        <a th:href="@{/api/admin/rooms}" class="quick-card">
+            <span>🛏️</span>
+            <div>
+                <strong>Room Management</strong>
+                <small>Manage hostel rooms</small>
+            </div>
+        </a>
+
+        <a th:href="@{/api/admin/laundry}" class="quick-card">
+            <span>🧺</span>
+            <div>
+                <strong>Laundry Management</strong>
+                <small>View orders and manage bills</small>
+            </div>
+        </a>
+
+        <a th:href="@{/api/admin/complaints}" class="quick-card">
+            <span>📋</span>
+            <div>
+                <strong>Complaints</strong>
+                <small>Check complaints</small>
+            </div>
+        </a>
+
+        <a th:href="@{/api/admin/leaves}" class="quick-card">
+            <span>🗓️</span>
+            <div>
+                <strong>Leave Approvals</strong>
+                <small>Review pending leave requests</small>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 UrbanNest Hostel Management</p>
+</footer>
+</main>
+
+</body>
+</html>

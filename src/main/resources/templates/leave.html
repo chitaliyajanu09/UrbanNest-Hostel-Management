@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leave Application | UrbanNest</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f3ed;
+            color: #3e3027;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: #4b3428;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #e7c9a5;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background: #75533f;
+            padding: 9px 16px;
+            border-radius: 8px;
+        }
+
+        .navbar a:hover {
+            background: #947052;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .heading p {
+            color: #79695e;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 20px rgba(75, 52, 40, 0.07);
+        }
+
+        .card h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8c9ba;
+            border-radius: 8px;
+            background: #fffdfa;
+            color: #3e3027;
+            font: inherit;
+            font-size: 15px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid #b18a68;
+            border-color: #8b6348;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 22px;
+            background: #4b3428;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #75533f;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .success {
+            background: #e6f5e9;
+            color: #216637;
+        }
+
+        .error {
+            background: #fde9e7;
+            color: #a52c24;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th,
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eee4da;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f4ece3;
+            color: #4b3428;
+            font-size: 13px;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #fff0ce;
+            color: #815400;
+        }
+
+        .approved {
+            background: #dff4e4;
+            color: #206b35;
+        }
+
+        .rejected {
+            background: #fde3e1;
+            color: #a52c24;
+        }
+
+        .waiting {
+            background: #e8e8f8;
+            color: #49498a;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #79695e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #79695e;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+<link rel="stylesheet" th:href="@{/css/sidebar-layout.css}">
+</head>
+
+<body class="un-user-shell">
+<div th:replace="~{fragments/user-sidebar :: userSidebar('leave')}"></div>
+
+<nav class="navbar">
+
+    <div class="brand">
+        Urban<span>Nest</span>
+    </div>
+
+    <a th:href="@{/api/auth/dashboard}">
+        ← Back to Dashboard
+    </a>
+
+</nav>
+
+<main class="container">
+
+    <section class="heading">
+
+        <h1>Leave Application</h1>
+
+        <p>
+            Hello,
+            <strong th:text="${userName}">Student</strong>!
+            Apply for leave and track your approval status.
+        </p>
+
+    </section>
+
+    <!-- APPLY FOR LEAVE -->
+
+    <section class="card">
+
+        <h2>📝 Apply for Leave</h2>
+
+        <div th:if="${param.success}" class="message success">
+            Leave application submitted successfully.
+        </div>
+
+        <div th:if="${param.error}" class="message error">
+            Unable to submit leave application. Please check your details.
+        </div>
+
+        <form th:action="@{/api/auth/leave/apply}" method="post">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="startDate">
+                        Leave Start Date *
+                    </label>
+
+                    <input type="date"
+                           id="startDate"
+                           name="startDate"
+                           th:attr="min=${today}"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="returnDate">
+                        Return Date *
+                    </label>
+
+                    <input type="date"
+                           id="returnDate"
+                           name="returnDate"
+                           th:attr="min=${today}"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="destination">
+                        Destination *
+                    </label>
+
+                    <input type="text"
+                           id="destination"
+                           name="destination"
+                           placeholder="Enter destination"
+                           maxlength="200"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="emergencyContact">
+                        Emergency Contact *
+                    </label>
+
+                    <input type="tel"
+                           id="emergencyContact"
+                           name="emergencyContact"
+                           placeholder="Enter contact number"
+                           maxlength="20"
+                           required>
+
+                </div>
+
+                <div class="form-group full-width">
+
+                    <label for="reason">
+                        Reason for Leave *
+                    </label>
+
+                    <textarea id="reason"
+                              name="reason"
+                              placeholder="Explain why you need leave..."
+                              maxlength="500"
+                              required></textarea>
+
+                </div>
+
+                <div class="form-group full-width">
+
+                    <button type="submit" class="btn">
+                        Submit Leave Application
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- LEAVE HISTORY -->
+
+    <section class="card">
+
+        <h2>📋 My Leave Applications</h2>
+
+        <div class="table-wrapper"
+             th:if="${leaveRequests != null and !leaveRequests.isEmpty()}">
+
+            <table>
+
+                <thead>
+
+                <tr>
+                    <th>Leave Dates</th>
+                    <th>Destination</th>
+                    <th>Reason</th>
+                    <th>Parent Status</th>
+                    <th>Admin Status</th>
+                    <th>Overall Status</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="leave : ${leaveRequests}">
+
+                    <td>
+                        <span th:text="${leave.startDate}">2026-10-26</span>
+                        <br>
+                        to
+                        <span th:text="${leave.returnDate}">2026-10-28</span>
+                    </td>
+
+                    <td th:text="${leave.destination}">
+                        Ahmedabad
+                    </td>
+
+                    <td th:text="${leave.reason}">
+                        Family function
+                    </td>
+
+                    <!-- PARENT STATUS -->
+
+                    <td>
+
+                        <span class="status"
+                              th:classappend="${leave.parentStatus == 'APPROVED'} ? ' approved' : (${leave.parentStatus == 'REJECTED'} ? ' rejected' : ' pending')"
+                              th:text="${leave.parentStatus}">
+                            PENDING
+                        </span>
+
+                    </td>
+
+                    <!-- ADMIN STATUS -->
+
+                    <td>
+
+                        <span class="status"
+                              th:classappend="${leave.adminStatus == 'APPROVED'} ? ' approved' : (${leave.adminStatus == 'REJECTED'} ? ' rejected' : ' waiting')"
+                              th:text="${leave.adminStatus}">
+                            WAITING
+                        </span>
+
+                    </td>
+
+                    <!-- OVERALL STATUS -->
+
+                    <td>
+
+                        <span class="status rejected"
+                              th:if="${leave.parentStatus == 'REJECTED'}">
+                            Rejected by Parent
+                        </span>
+
+                        <span class="status pending"
+                              th:if="${leave.parentStatus == 'PENDING'}">
+                            Waiting for Parent
+                        </span>
+
+                        <span class="status waiting"
+                              th:if="${leave.parentStatus == 'APPROVED' and leave.adminStatus == 'PENDING'}">
+                            Waiting for Admin
+                        </span>
+
+                        <span class="status approved"
+                              th:if="${leave.adminStatus == 'APPROVED'}">
+                            Leave Approved
+                        </span>
+
+                        <span class="status rejected"
+                              th:if="${leave.adminStatus == 'REJECTED'}">
+                            Rejected by Admin
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="empty"
+             th:if="${leaveRequests == null or leaveRequests.isEmpty()}">
+
+            <h3>No Leave Applications Yet</h3>
+
+            <p>
+                You haven't submitted any leave applications yet.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 UrbanNest Hostel Management
+</footer>
+
+<script>
+
+    const startDate = document.getElementById("startDate");
+    const returnDate = document.getElementById("returnDate");
+
+    if (startDate && returnDate) {
+
+        startDate.addEventListener("change", function () {
+
+            returnDate.min = startDate.value;
+
+            if (returnDate.value && returnDate.value < startDate.value) {
+                returnDate.value = startDate.value;
+            }
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

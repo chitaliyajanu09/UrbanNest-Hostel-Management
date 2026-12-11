@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Laundry Management | UrbanNest</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --brown-dark: #49382c;
+            --brown: #70543d;
+            --background: #f5eee4;
+            --card: #fffaf2;
+            --border: #e4d8c8;
+            --text: #49382c;
+            --muted: #887968;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .topbar {
+            background: var(--brown-dark);
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .brand h1 {
+            font-size: 25px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #e4d8c8;
+            margin-top: 4px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .topbar-right span {
+            font-size: 13px;
+        }
+
+        .dashboard-btn {
+            padding: 10px 16px;
+            border-radius: 7px;
+            background: #fffaf2;
+            color: var(--brown-dark);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .dashboard-btn:hover {
+            background: #ead9c4;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1450px;
+            margin: 30px auto;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 30px;
+            border-radius: 14px;
+            background: #eadbc8;
+            margin-bottom: 25px;
+        }
+
+        .hero-label {
+            color: var(--brown);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            margin-bottom: 9px;
+        }
+
+        .hero p {
+            color: #74604d;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .hero-icon {
+            width: 75px;
+            height: 75px;
+            background: var(--card);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            flex-shrink: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .section-heading h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .order-count {
+            padding: 10px 14px;
+            background: #f1e5d4;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .alert {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .success {
+            background: #e5eddf;
+            color: #385b32;
+            border: 1px solid #c8d9bd;
+        }
+
+        .error {
+            background: #f6e2dc;
+            color: #913c2e;
+            border: 1px solid #eac7bd;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        thead {
+            background: #eee1cf;
+        }
+
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            white-space: nowrap;
+            color: var(--brown-dark);
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #fffdf8;
+        }
+
+        .bill-id {
+            color: var(--brown);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .date-text {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+            white-space: nowrap;
+        }
+
+        .student-name {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .student-email {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .item-list span {
+            display: block;
+            margin-bottom: 4px;
+            white-space: nowrap;
+        }
+
+        .bill-amount {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .received {
+            background: #f5e8cb;
+            color: #805d19;
+        }
+
+        .progress {
+            background: #e0e8f2;
+            color: #365a80;
+        }
+
+        .completed,
+        .paid {
+            background: #e0eadb;
+            color: #3c6434;
+        }
+
+        .pending {
+            background: #f5e5d6;
+            color: #8b572c;
+        }
+
+        .update-form {
+            margin-top: 12px;
+            min-width: 135px;
+        }
+
+        .update-form label {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .update-form select {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: white;
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .update-form select:focus {
+            outline: 2px solid #c8ad8e;
+        }
+
+        .update-btn {
+            width: 100%;
+            margin-top: 7px;
+            padding: 9px;
+            border: none;
+            border-radius: 6px;
+            background: var(--brown);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background: var(--brown-dark);
+        }
+
+        .empty-state {
+            padding: 40px 15px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state h4 {
+            margin-bottom: 7px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: var(--brown-dark);
+            color: #e4d8c8;
+            font-size: 12px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 20px;
+            }
+
+            .hero {
+                padding: 22px;
+            }
+
+            .hero h2 {
+                font-size: 24px;
+            }
+
+            .hero-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 26px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        <h1>UrbanNest</h1>
+        <p>Hostel Management System</p>
+    </div>
+
+    <div class="topbar-right">
+        <span>
+            Admin:
+            <strong th:text="${userName}">Admin</strong>
+        </span>
+
+        <a class="dashboard-btn"
+           th:href="@{/api/admin/dashboard}">
+            Dashboard
+        </a>
+    </div>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div>
+            <div class="hero-label">ADMIN PANEL</div>
+            <h2>Laundry Management</h2>
+            <p>
+                Manage student laundry orders, separate bills,
+                order progress and payment records.
+            </p>
+        </div>
+
+        <div class="hero-icon">🧺</div>
+    </section>
+
+    <div class="alert success" th:if="${param.updated}">
+        Laundry order updated successfully.
+    </div>
+
+    <div class="alert error" th:if="${param.error}">
+        Unable to update the order. Please check the selected status.
+    </div>
+
+    <section class="card">
+
+        <div class="section-heading">
+            <div>
+                <h3>All Laundry Orders</h3>
+                <p>View and manage all student laundry requests.</p>
+            </div>
+
+            <div class="order-count">
+                Total Orders:
+                <strong th:text="${#lists.size(orders)}">0</strong>
+            </div>
+        </div>
+
+        <div class="table-wrapper"
+             th:if="${not #lists.isEmpty(orders)}">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Bill ID / Date</th>
+                    <th>Student</th>
+                    <th>Items</th>
+                    <th>Total Bill</th>
+                    <th>Order Status</th>
+                    <th>Payment Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="order : ${orders}">
+
+                    <td>
+                        <span class="bill-id"
+                              th:text="${'L-' + order.id}">
+                            L-1
+                        </span>
+
+                        <span class="date-text"
+                              th:text="${#temporals.format(order.createdAt, 'dd-MM-yyyy HH:mm')}">
+                            25-10-2026
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="student-name"
+                              th:text="${order.user.fullName}">
+                            Student Name
+                        </span>
+
+                        <span class="student-email"
+                              th:text="${order.user.email}">
+                            student@example.com
+                        </span>
+                    </td>
+
+                    <td class="item-list">
+                        <span th:if="${order.shirtQty > 0}"
+                              th:text="${'Shirt: ' + order.shirtQty}"></span>
+
+                        <span th:if="${order.pantQty > 0}"
+                              th:text="${'Pant: ' + order.pantQty}"></span>
+
+                        <span th:if="${order.tshirtQty > 0}"
+                              th:text="${'T-shirt: ' + order.tshirtQty}"></span>
+
+                        <span th:if="${order.towelQty > 0}"
+                              th:text="${'Towel: ' + order.towelQty}"></span>
+
+                        <span th:if="${order.bedsheetQty > 0}"
+                              th:text="${'Bedsheet: ' + order.bedsheetQty}"></span>
+                    </td>
+
+                    <td class="bill-amount"
+                        th:text="${'₹' + #numbers.formatDecimal(order.totalAmount, 1, 2)}">
+                        ₹100.00
+                    </td>
+
+                    <td>
+                        <span class="badge"
+                              th:classappend="${order.orderStatus == 'Completed'} ? ' completed' : (${order.orderStatus == 'In Progress'} ? ' progress' : ' received')"
+                              th:text="${order.orderStatus}">
+                            Received
+                        </span>
+
+                        <form class="update-form"
+                              th:action="@{/api/admin/laundry/{id}/status(id=${order.id})}"
+                              method="post">
+
+                            <label th:for="${'status-' + order.id}">
+                                Change Order Status
+                            </label>
+
+                            <select name="status"
+                                    th:id="${'status-' + order.id}"
+                                    required>
+
+                                <option value="Received"
+                                        th:selected="${order.orderStatus == 'Received'}">
+                                    Received
+                                </option>
+
+                                <option value="In Progress"
+                                        th:selected="${order.orderStatus == 'In Progress'}">
+                                    In Progress
+                                </option>
+
+                                <option value="Completed"
+                                        th:selected="${order.orderStatus == 'Completed'}">
+                                    Completed
+                                </option>
+
+                            </select>
+
+                            <button type="submit" class="update-btn">
+                                Update Status
+                            </button>
+
+                        </form>
+                    </td>
+
+                    <td>
+                        <span class="badge"
+                              th:classappend="${order.paymentStatus == 'Paid'} ? ' paid' : ' pending'"
+                              th:text="${order.paymentStatus}">
+                            Pending
+                        </span>
+
+                        <form class="update-form"
+                              th:action="@{/api/admin/laundry/{id}/payment(id=${order.id})}"
+                              method="post">
+
+                            <label th:for="${'payment-' + order.id}">
+                                Change Payment Status
+                            </label>
+
+                            <select name="paymentStatus"
+                                    th:id="${'payment-' + order.id}"
+                                    required>
+
+                                <option value="Pending"
+                                        th:selected="${order.paymentStatus == 'Pending'}">
+                                    Pending
+                                </option>
+
+                                <option value="Paid"
+                                        th:selected="${order.paymentStatus == 'Paid'}">
+                                    Paid
+                                </option>
+
+                            </select>
+
+                            <button type="submit" class="update-btn">
+                                Update Payment
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(orders)}">
+
+            <div class="empty-icon">📋</div>
+            <h4>No Laundry Orders Found</h4>
+            <p>Student laundry orders will appear here.</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 UrbanNest Hostel Management
+</footer>
+
+</body>
+</html>

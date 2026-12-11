@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leave Approvals | UrbanNest Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f3ed;
+            color: #3e3027;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: #4b3428;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #e7c9a5;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background: #75533f;
+            padding: 9px 15px;
+            border-radius: 8px;
+        }
+
+        .navbar a:hover {
+            background: #947052;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .heading p {
+            color: #79695e;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(75, 52, 40, 0.07);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #eee4da;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f4ece3;
+            color: #4b3428;
+            font-size: 13px;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fff0ce;
+            color: #815400;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 7px;
+            padding: 9px 13px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .approve {
+            background: #dff4e4;
+            color: #206b35;
+        }
+
+        .approve:hover {
+            background: #c7e9d0;
+        }
+
+        .reject {
+            background: #fde3e1;
+            color: #a52c24;
+        }
+
+        .reject:hover {
+            background: #f8ceca;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .success {
+            background: #e6f5e9;
+            color: #216637;
+        }
+
+        .error {
+            background: #fde9e7;
+            color: #a52c24;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px 15px;
+            color: #79695e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #79695e;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+<link rel="stylesheet" th:href="@{/css/sidebar-layout.css}">
+</head>
+
+<body class="un-admin-shell">
+<div th:replace="~{fragments/admin-sidebar :: adminSidebar('leaves')}"></div>
+
+<main class="container">
+
+    <section class="heading">
+
+        <h1>Leave Approvals</h1>
+
+        <p>
+            Review leave applications approved by parents
+            and make the final decision.
+        </p>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Pending Admin Approval</h2>
+
+        <div th:if="${param.success}"
+             class="message success">
+            Leave status updated successfully.
+        </div>
+
+        <div th:if="${param.error}"
+             class="message error">
+            Unable to update leave status. Please try again.
+        </div>
+
+        <div class="table-wrapper"
+             th:if="${leaveRequests != null and !leaveRequests.isEmpty()}">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Leave Dates</th>
+                    <th>Destination</th>
+                    <th>Reason</th>
+                    <th>Emergency Contact</th>
+                    <th>Parent Status</th>
+                    <th>Decision</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="leave : ${leaveRequests}">
+
+                    <td>
+                        <strong th:text="${leave.student.fullName}">
+                            Student Name
+                        </strong>
+                        <br>
+                        <span th:text="${leave.student.email}">
+                            student@example.com
+                        </span>
+                    </td>
+
+                    <td>
+                        <span th:text="${leave.startDate}">
+                            2026-10-26
+                        </span>
+                        <br>
+                        to
+                        <span th:text="${leave.returnDate}">
+                            2026-10-28
+                        </span>
+                    </td>
+
+                    <td th:text="${leave.destination}">
+                        Ahmedabad
+                    </td>
+
+                    <td th:text="${leave.reason}">
+                        Family function
+                    </td>
+
+                    <td th:text="${leave.emergencyContact}">
+                        9876543210
+                    </td>
+
+                    <td>
+                        <span class="status"
+                              th:text="${leave.parentStatus}">
+                            APPROVED
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <div class="actions">
+
+                            <!-- APPROVE FORM -->
+                            <form
+                                th:action="@{/api/admin/leave/{leaveId}/decision(leaveId=${leave.id})}"
+                                method="post"
+                                onsubmit="return confirm('Approve this leave application?');">
+
+                                <input type="hidden"
+                                       name="decision"
+                                       value="APPROVED">
+
+                                <button type="submit"
+                                        class="btn approve">
+                                    Approve
+                                </button>
+
+                            </form>
+
+                            <!-- REJECT FORM -->
+                            <form
+                                th:action="@{/api/admin/leave/{leaveId}/decision(leaveId=${leave.id})}"
+                                method="post"
+                                onsubmit="return confirm('Reject this leave application?');">
+
+                                <input type="hidden"
+                                       name="decision"
+                                       value="REJECTED">
+
+                                <button type="submit"
+                                        class="btn reject">
+                                    Reject
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="empty"
+             th:if="${leaveRequests == null or leaveRequests.isEmpty()}">
+
+            <h3>No Pending Leave Applications</h3>
+
+            <p>
+                Parent-approved leave applications will appear here.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 UrbanNest Hostel Management. All rights reserved.
+</footer>
+
+</body>
+</html>

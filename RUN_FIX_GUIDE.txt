@@ -1,0 +1,31 @@
+URBANNEST HOSTEL MANAGEMENT - RUN / DATABASE FIX GUIDE
+
+1) Extract the ZIP completely.
+2) In Eclipse: File > Import > Maven > Existing Maven Projects. Select the extracted HostelManagement folder.
+3) Right-click project > Maven > Update Project, then Project > Clean.
+4) Start MySQL in XAMPP/MySQL Workbench. Confirm that MySQL is listening on port 3306.
+5) Create the database once:
+   CREATE DATABASE IF NOT EXISTS hostel_management;
+6) Open src/main/resources/application.properties.
+   Defaults are DB username root and blank password. If your MySQL root account has a password,
+   set DB_PASSWORD in your Windows environment variables to that exact password, then restart Eclipse.
+   You can also set DB_USERNAME and DB_URL if your local MySQL setup is different.
+7) Default web port is 8081. If Eclipse reports that 8081 is already in use, stop the other app
+   using that port or set Windows environment variable SERVER_PORT to another free port (for example 8082).
+8) Run HostelManagementApplication.java > Run As > Java Application.
+
+PASSWORD EYE ICON
+- All password fields on login, registration and parent login now have an eye icon.
+- Click the eye to show the password; click again to hide it.
+- Registration requires at least 8 characters, including uppercase, lowercase, number and special character.
+
+SMS
+- MSG91 sending is disabled by default. It will not send SMS until MSG91_ENABLED=true,
+  MSG91_AUTH_KEY and MSG91_TEMPLATE_ID are configured and the approved MSG91 template is ready.
+- Keep credentials in environment variables; do not commit API keys to GitHub.
+
+IMPORTANT DIAGNOSTIC NOTE
+The one-line message "Application run failed" is only Spring Boot's final summary, not the root cause.
+If it still fails after the checks above, the actionable cause is the first/last "Caused by:" block
+above that summary in Eclipse Console. Common causes are MySQL not running, wrong DB password,
+missing database, or port 8081 already being occupied.

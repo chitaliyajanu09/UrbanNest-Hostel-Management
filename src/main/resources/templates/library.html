@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>UrbanNest | Library</title>
+
+    <!-- Library CSS -->
+    <link rel="stylesheet"
+          th:href="@{/css/library.css}">
+
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+<link rel="stylesheet" th:href="@{/css/sidebar-layout.css}">
+</head>
+
+<body class="un-user-shell">
+
+<div class="dashboard-container">
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <div th:replace="~{fragments/user-sidebar :: userSidebar('library')}"></div>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =====================================================
+             HEADER
+             ===================================================== -->
+
+        <header class="library-header">
+
+            <div>
+
+                <h1>
+                    📚 Library
+                </h1>
+
+                <p>
+                    Read, study and manage your library activities.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             LIBRARY STATS
+             ===================================================== -->
+
+        <section class="library-stats">
+
+
+            <!-- AVAILABLE BOOKS -->
+
+            <div class="library-stat-card">
+
+                <div class="stat-icon">
+                    📚
+                </div>
+
+                <div>
+
+                    <h3 th:text="${#lists.size(books)}">
+                        0
+                    </h3>
+
+                    <p>
+                        Available Books
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ISSUED BOOKS -->
+
+            <div class="library-stat-card">
+
+                <div class="stat-icon">
+                    📕
+                </div>
+
+                <div>
+
+                    <h3 th:text="${#lists.size(issuedBooks)}">
+                        0
+                    </h3>
+
+                    <p>
+                        Books Issued
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SEATS -->
+
+            <div class="library-stat-card">
+
+                <div class="stat-icon">
+                    🪑
+                </div>
+
+                <div>
+
+                    <h3>
+                        18
+                    </h3>
+
+                    <p>
+                        Seats Available
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CLOSING TIME -->
+
+            <div class="library-stat-card">
+
+                <div class="stat-icon">
+                    ⏰
+                </div>
+
+                <div>
+
+                    <h3>
+                        10 PM
+                    </h3>
+
+                    <p>
+                        Closing Time
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SEARCH
+             ===================================================== -->
+
+        <section class="library-search">
+
+            <h2>
+                Find a Book
+            </h2>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="bookSearch"
+                    placeholder="🔍 Search by book name, author or category..."
+                    onkeyup="searchBooks()">
+
+                <button
+                    type="button"
+                    onclick="searchBooks()">
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             AVAILABLE BOOKS
+             ===================================================== -->
+
+        <section class="library-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        📚 Available Books
+                    </h2>
+
+                    <p>
+                        Books currently available in UrbanNest Library.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOK GRID -->
+
+            <div class="book-grid"
+                 id="bookGrid">
+
+
+                <!-- BOOK CARD -->
+
+                <div class="book-card"
+                     th:each="book : ${books}">
+
+
+                    <div class="book-info">
+
+
+                        <!-- CATEGORY -->
+
+                        <span class="book-category"
+                              th:text="${book.category}">
+
+                            Programming
+
+                        </span>
+
+
+                        <!-- TITLE -->
+
+                        <h3 th:text="${book.title}">
+
+                            Java Programming
+
+                        </h3>
+
+
+                        <!-- AUTHOR -->
+
+                        <p>
+
+                            By
+
+                            <span th:text="${book.author}">
+                                Author
+                            </span>
+
+                        </p>
+
+
+                        <!-- BOOK DETAILS -->
+
+                        <div class="book-details">
+
+                            <span>
+
+                                📖
+
+                                <span th:text="${book.availableCopies}">
+                                    0
+                                </span>
+
+                                Copies Available
+
+                            </span>
+
+
+                            <!-- AVAILABLE -->
+
+                            <span th:if="${book.availableCopies > 0}">
+
+                                ✅ Available
+
+                            </span>
+
+
+                            <!-- NOT AVAILABLE -->
+
+                            <span th:if="${book.availableCopies == 0}">
+
+                                ❌ Not Available
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- ISSUE BOOK -->
+
+                        <form
+                            th:if="${book.availableCopies > 0}"
+                            th:action="@{/api/auth/library/issue/{id}(id=${book.id})}"
+                            method="post">
+
+                            <button
+                                type="submit"
+                                class="issue-btn">
+
+                                📚 Issue Book
+
+                            </button>
+
+                        </form>
+
+
+                        <!-- NOT AVAILABLE BUTTON -->
+
+                        <button
+                            type="button"
+                            class="issue-btn"
+                            disabled
+                            th:if="${book.availableCopies == 0}">
+
+                            ❌ Not Available
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NO BOOKS -->
+
+                <div class="no-books"
+                     th:if="${#lists.isEmpty(books)}">
+
+                    <div>
+                        📚
+                    </div>
+
+                    <h3>
+                        No Books Available
+                    </h3>
+
+                    <p>
+                        Currently there are no books in the library.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             STUDY ROOM
+             ===================================================== -->
+
+        <section class="study-room">
+
+            <div class="study-content">
+
+                <span class="study-icon">
+                    📖
+                </span>
+
+                <div>
+
+                    <h2>
+                        Quiet Study & Reading Room
+                    </h2>
+
+                    <p>
+                        A peaceful space where students can read,
+                        study and prepare for exams.
+                    </p>
+
+
+                    <div class="study-features">
+
+                        <span>
+                            🪑 18 Seats Available
+                        </span>
+
+                        <span>
+                            📶 Free Wi-Fi
+                        </span>
+
+                        <span>
+                            💡 Silent Zone
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="study-btn">
+
+                View Study Room
+
+            </button>
+
+        </section>
+
+
+        <!-- =====================================================
+             ISSUED BOOKS
+             ===================================================== -->
+
+        <section class="issued-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        📕 My Issued Books
+                    </h2>
+
+                    <p>
+                        Books currently issued to you.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="issued-table-wrapper">
+
+                <table class="issued-table">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>
+                            Book
+                        </th>
+
+                        <th>
+                            Issue Date
+                        </th>
+
+                        <th>
+                            Due Date
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                    <!-- ISSUED BOOK -->
+
+                    <tr th:each="issuedBook : ${issuedBooks}">
+
+                        <td>
+
+                            <strong
+                                th:text="${issuedBook.bookTitle}">
+
+                                Book
+
+                            </strong>
+
+                        </td>
+
+
+                        <td
+                            th:text="${issuedBook.issueDate}">
+
+                            -
+
+                        </td>
+
+
+                        <td>
+
+                            <span
+                                th:text="${issuedBook.issueDate.plusDays(14)}">
+
+                                -
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="status active-status">
+
+                                Active
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <form
+                                th:action="@{/api/auth/library/return/{id}(id=${issuedBook.id})}"
+                                method="post">
+
+                                <button
+                                    type="submit"
+                                    class="return-btn">
+
+                                    ↩ Return
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- NO ISSUED BOOKS -->
+
+                    <tr th:if="${#lists.isEmpty(issuedBooks)}">
+
+                        <td colspan="5"
+                            style="text-align:center;">
+
+                            📚 You currently have no issued books.
+
+                        </td>
+
+                    </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             LIBRARY RULES
+             ===================================================== -->
+
+        <section class="library-rules">
+
+            <h2>
+                📌 Library Rules
+            </h2>
+
+
+            <div class="rules-grid">
+
+
+                <div>
+
+                    <span>
+                        01
+                    </span>
+
+                    <p>
+                        Maintain silence inside the reading room.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        02
+                    </span>
+
+                    <p>
+                        Return issued books before the due date.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        03
+                    </span>
+
+                    <p>
+                        Do not damage or write on library books.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        04
+                    </span>
+
+                    <p>
+                        Keep your study area clean after use.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             FOOTER
+             ===================================================== -->
+
+        <footer>
+
+            <p>
+                © 2026 UrbanNest Hostel Management
+            </p>
+
+            <p>
+                Library Management
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     SEARCH JAVASCRIPT
+     ===================================================== -->
+
+<script>
+
+    function searchBooks() {
+
+        const input =
+            document
+                .getElementById("bookSearch")
+                .value
+                .toLowerCase()
+                .trim();
+
+        const books =
+            document.querySelectorAll(".book-card");
+
+        books.forEach(function(book) {
+
+            const text =
+                book.innerText.toLowerCase();
+
+            if (text.includes(input)) {
+
+                book.style.display = "";
+
+            } else {
+
+                book.style.display = "none";
+
+            }
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>UrbanNest | Add Book</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-dashboard.css}">
+
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+</head>
+
+<body>
+
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar">
+
+    <div class="logo-section">
+
+        <div class="logo">
+            UN
+        </div>
+
+        <div class="logo-text">
+
+            <h2>UrbanNest</h2>
+
+            <p>Hostel Management</p>
+
+        </div>
+
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+        <a href="/api/admin/dashboard"
+           class="nav-item">
+
+            <span class="nav-icon">🏠</span>
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <a href="/api/admin/students"
+           class="nav-item">
+
+            <span class="nav-icon">👨‍🎓</span>
+            <span>Students</span>
+
+        </a>
+
+
+        <a href="/api/admin/library"
+           class="nav-item active">
+
+            <span class="nav-icon">📚</span>
+            <span>Library</span>
+
+        </a>
+
+
+        <a href="/api/admin/rooms"
+           class="nav-item">
+
+            <span class="nav-icon">🛏️</span>
+            <span>Rooms</span>
+
+        </a>
+
+
+        <a href="/api/admin/mess"
+           class="nav-item">
+
+            <span class="nav-icon">🍽️</span>
+            <span>Mess</span>
+
+        </a>
+
+
+        <a href="/api/admin/fees"
+           class="nav-item">
+
+            <span class="nav-icon">💰</span>
+            <span>Fees</span>
+
+        </a>
+
+
+        <a href="/api/admin/complaints"
+           class="nav-item">
+
+            <span class="nav-icon">📝</span>
+            <span>Complaints</span>
+
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <a href="/api/admin/library"
+           class="back-user">
+
+            ← Library
+
+        </a>
+
+
+        <a href="/api/auth/login"
+           class="logout">
+
+            🚪 Logout
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="main-content">
+
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div>
+
+            <h1>Add New Book</h1>
+
+            <p>
+                Add a book to the UrbanNest library
+            </p>
+
+        </div>
+
+
+        <div class="admin-profile">
+
+            <div class="profile-icon">
+                A
+            </div>
+
+            <div>
+
+                <strong>Administrator</strong>
+
+                <small>
+                    UrbanNest Admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         ADD BOOK FORM
+    ========================= -->
+
+    <section class="module-card"
+             style="display:block; max-width:800px;">
+
+
+        <h2>
+            Book Information
+        </h2>
+
+
+        <p style="
+            color:#8b7d6b;
+            font-size:13px;
+            margin-top:5px;
+            margin-bottom:25px;
+        ">
+
+            Enter the details of the new book
+
+        </p>
+
+
+
+        <form
+            th:action="@{/api/admin/library/add}"
+            th:object="${book}"
+            method="post">
+
+
+            <!-- TITLE -->
+
+            <div style="margin-bottom:20px;">
+
+                <label style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-size:13px;
+                    font-weight:600;
+                ">
+
+                    Book Title
+
+                </label>
+
+
+                <input
+                    type="text"
+                    th:field="*{title}"
+                    placeholder="Enter book title"
+                    required
+                    style="
+                        width:100%;
+                        padding:12px;
+                        border:1px solid #d8cbbb;
+                        border-radius:8px;
+                        box-sizing:border-box;
+                        background:#fffdf9;
+                    ">
+
+            </div>
+
+
+
+            <!-- AUTHOR -->
+
+            <div style="margin-bottom:20px;">
+
+                <label style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-size:13px;
+                    font-weight:600;
+                ">
+
+                    Author
+
+                </label>
+
+
+                <input
+                    type="text"
+                    th:field="*{author}"
+                    placeholder="Enter author name"
+                    required
+                    style="
+                        width:100%;
+                        padding:12px;
+                        border:1px solid #d8cbbb;
+                        border-radius:8px;
+                        box-sizing:border-box;
+                        background:#fffdf9;
+                    ">
+
+            </div>
+
+
+
+            <!-- CATEGORY -->
+
+            <div style="margin-bottom:20px;">
+
+                <label style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-size:13px;
+                    font-weight:600;
+                ">
+
+                    Category
+
+                </label>
+
+
+                <select
+                    th:field="*{category}"
+                    required
+                    style="
+                        width:100%;
+                        padding:12px;
+                        border:1px solid #d8cbbb;
+                        border-radius:8px;
+                        box-sizing:border-box;
+                        background:#fffdf9;
+                    ">
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                    <option value="Programming">
+                        Programming
+                    </option>
+
+                    <option value="Web Development">
+                        Web Development
+                    </option>
+
+                    <option value="Database">
+                        Database
+                    </option>
+
+                    <option value="Networking">
+                        Networking
+                    </option>
+
+                    <option value="General">
+                        General
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- TOTAL COPIES -->
+
+            <div style="margin-bottom:25px;">
+
+                <label style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-size:13px;
+                    font-weight:600;
+                ">
+
+                    Total Copies
+
+                </label>
+
+
+                <input
+                    type="number"
+                    th:field="*{totalCopies}"
+                    min="1"
+                    placeholder="Enter number of copies"
+                    required
+                    style="
+                        width:100%;
+                        padding:12px;
+                        border:1px solid #d8cbbb;
+                        border-radius:8px;
+                        box-sizing:border-box;
+                        background:#fffdf9;
+                    ">
+
+            </div>
+
+
+
+            <!-- BUTTONS -->
+
+            <div style="
+                display:flex;
+                gap:10px;
+            ">
+
+
+                <button
+                    type="submit"
+                    style="
+                        border:none;
+                        background:#e5d8c8;
+                        color:#4d4035;
+                        padding:11px 20px;
+                        border-radius:8px;
+                        cursor:pointer;
+                        font-size:13px;
+                    ">
+
+                    💾 Save Book
+
+                </button>
+
+
+                <a
+                    href="/api/admin/library"
+                    style="
+                        text-decoration:none;
+                        background:#f0e9e0;
+                        color:#4d4035;
+                        padding:11px 20px;
+                        border-radius:8px;
+                        font-size:13px;
+                    ">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+
+        </form>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 UrbanNest Hostel Management
+        </p>
+
+    </footer>
+
+
+</main>
+
+</body>
+
+</html>

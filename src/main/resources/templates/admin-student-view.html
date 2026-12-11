@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>UrbanNest | Student Details</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-dashboard.css}">
+
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+<link rel="stylesheet" th:href="@{/css/sidebar-layout.css}">
+</head>
+
+
+<body class="un-admin-shell">
+
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<div th:replace="~{fragments/admin-sidebar :: adminSidebar('students')}"></div>
+
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="main-content">
+
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div>
+
+            <h1>Student Details</h1>
+
+            <p>
+                View registered student information
+            </p>
+
+        </div>
+
+
+        <div class="admin-profile">
+
+            <div class="profile-icon">
+                A
+            </div>
+
+            <div>
+
+                <strong>Administrator</strong>
+
+                <small>
+                    UrbanNest Admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         STUDENT PROFILE
+    ========================= -->
+
+    <section class="module-card"
+             style="display:block;">
+
+
+        <!-- PROFILE HEADER -->
+
+        <div style="
+            text-align:center;
+            padding:20px;
+            border-bottom:1px solid #e5d8c8;
+        ">
+
+            <div style="
+                width:80px;
+                height:80px;
+                margin:auto;
+                border-radius:50%;
+                background:#e8dccd;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-size:32px;
+            ">
+
+                👨‍🎓
+
+            </div>
+
+
+            <h2 style="margin-top:15px;"
+                th:text="${student.fullName}">
+
+                Student Name
+
+            </h2>
+
+
+            <p style="
+                color:#8b7d6b;
+                margin-top:5px;
+            ">
+
+                UrbanNest Student
+
+            </p>
+
+        </div>
+
+
+
+        <!-- DETAILS -->
+
+        <div style="
+            display:grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+            gap:20px;
+            padding:25px;
+        ">
+
+
+            <!-- STUDENT ID -->
+
+            <div style="
+                background:#f7f0e8;
+                padding:18px;
+                border-radius:12px;
+            ">
+
+                <small style="color:#8b7d6b;">
+                    Student ID
+                </small>
+
+                <h3 style="margin-top:8px;"
+                    th:text="${student.id}">
+
+                    1
+
+                </h3>
+
+            </div>
+
+
+
+            <!-- FULL NAME -->
+
+            <div style="
+                background:#f7f0e8;
+                padding:18px;
+                border-radius:12px;
+            ">
+
+                <small style="color:#8b7d6b;">
+                    Full Name
+                </small>
+
+                <h3 style="margin-top:8px;"
+                    th:text="${student.fullName}">
+
+                    Student Name
+
+                </h3>
+
+            </div>
+
+
+
+            <!-- EMAIL -->
+
+            <div style="
+                background:#f7f0e8;
+                padding:18px;
+                border-radius:12px;
+            ">
+
+                <small style="color:#8b7d6b;">
+                    Email
+                </small>
+
+                <h3 style="
+                    margin-top:8px;
+                    word-break:break-word;
+                "
+                th:text="${student.email}">
+
+                    student@gmail.com
+
+                </h3>
+
+            </div>
+
+
+
+            <!-- MOBILE -->
+
+            <div style="
+                background:#f7f0e8;
+                padding:18px;
+                border-radius:12px;
+            ">
+
+                <small style="color:#8b7d6b;">
+                    Mobile
+                </small>
+
+                <h3 style="margin-top:8px;"
+                    th:text="${student.mobile}">
+
+                    9999999999
+
+                </h3>
+
+            </div>
+
+
+
+            <!-- ROLE -->
+
+            <div style="
+                background:#f7f0e8;
+                padding:18px;
+                border-radius:12px;
+            ">
+
+                <small style="color:#8b7d6b;">
+                    Account Role
+                </small>
+
+                <div style="margin-top:10px;">
+
+                    <span
+                        th:text="${student.role}"
+                        style="
+                            background:#e5d8c8;
+                            padding:7px 14px;
+                            border-radius:20px;
+                            font-size:12px;
+                        ">
+
+                        USER
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ACTIONS -->
+
+        <div style="
+            padding:0 25px 25px;
+            display:flex;
+            gap:10px;
+        ">
+
+
+            <a href="/api/admin/students"
+               style="
+                    text-decoration:none;
+                    background:#e8dfd2;
+                    color:#4d4035;
+                    padding:10px 18px;
+                    border-radius:8px;
+                    font-size:13px;
+               ">
+
+                ← Back to Students
+
+            </a>
+
+
+            <form
+                th:action="@{/api/admin/students/delete/{id}(id=${student.id})}"
+                method="post"
+                onsubmit="
+                    return confirm(
+                    'Are you sure you want to delete this student?'
+                    );
+                ">
+
+                <button
+                    type="submit"
+                    style="
+                        border:none;
+                        background:#ead5d0;
+                        color:#5c3028;
+                        padding:10px 18px;
+                        border-radius:8px;
+                        cursor:pointer;
+                        font-size:13px;
+                    ">
+
+                    🗑 Delete Student
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 UrbanNest Hostel Management
+        </p>
+
+    </footer>
+
+
+</main>
+
+</body>
+
+</html>

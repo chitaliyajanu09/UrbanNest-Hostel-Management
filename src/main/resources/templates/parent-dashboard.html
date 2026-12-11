@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard | UrbanNest</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f4ef;
+            color: #352d27;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #49382e;
+            color: white;
+            padding: 18px 30px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #e7bd8d;
+        }
+
+        .navbar-title {
+            font-size: 23px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .logout-btn {
+            background: #74513b;
+            color: white;
+            border: 1px solid #bda18a;
+            border-radius: 7px;
+            padding: 10px 14px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #896448;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #796d63;
+            line-height: 1.6;
+        }
+
+        /* STUDENT INFORMATION */
+        .student-card {
+            background: white;
+            border-radius: 12px;
+            padding: 23px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 18px rgba(53, 45, 39, 0.06);
+        }
+
+        .student-card h2 {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .student-details {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .detail-box {
+            background: #f7f0e7;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #796d63;
+            margin-bottom: 7px;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-size: 22px;
+            margin: 30px 0 18px;
+        }
+
+        /* ALERT MESSAGES */
+        .alert {
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .alert-success {
+            background: #e5f5e9;
+            color: #216738;
+            border: 1px solid #b8e0c2;
+        }
+
+        .alert-error {
+            background: #fdebea;
+            color: #9d2929;
+            border: 1px solid #f2c2bf;
+        }
+
+        /* LEAVE CARD */
+        .leave-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 18px rgba(53, 45, 39, 0.06);
+            border-left: 4px solid #b88960;
+        }
+
+        .leave-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .leave-header h3 {
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .request-id {
+            color: #85776b;
+            font-size: 13px;
+        }
+
+        .status {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fff1cc;
+            color: #8a5a00;
+        }
+
+        .status-approved {
+            background: #e1f5e5;
+            color: #216738;
+        }
+
+        .status-rejected {
+            background: #fde8e7;
+            color: #a52a2a;
+        }
+
+        .leave-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .leave-field {
+            min-width: 0;
+        }
+
+        .leave-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .leave-field label {
+            display: block;
+            font-size: 12px;
+            color: #85776b;
+            margin-bottom: 7px;
+        }
+
+        .leave-field p {
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        /* ACTION BUTTONS */
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid #eee5dc;
+        }
+
+        .action-btn {
+            min-height: 44px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .approve-btn {
+            background: #287846;
+        }
+
+        .approve-btn:hover {
+            background: #1e6038;
+        }
+
+        .reject-btn {
+            background: #b83b35;
+        }
+
+        .reject-btn:hover {
+            background: #952e29;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            background: white;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            color: #796d63;
+            line-height: 1.8;
+        }
+
+        .empty-state h3 {
+            color: #49382e;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #85776b;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 650px) {
+
+            .navbar {
+                grid-template-columns: 1fr auto;
+                padding: 18px 20px;
+            }
+
+            .brand {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .navbar-title {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                font-size: 21px;
+            }
+
+            .nav-right {
+                grid-column: 2;
+                grid-row: 1;
+            }
+
+            .container {
+                margin-top: 25px;
+                padding: 0 14px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .student-details {
+                grid-template-columns: 1fr;
+            }
+
+            .leave-details {
+                grid-template-columns: 1fr;
+            }
+
+            .leave-field.full {
+                grid-column: auto;
+            }
+
+            .leave-card {
+                padding: 18px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="brand">
+            Urban<span>Nest</span>
+        </div>
+
+        <h2 class="navbar-title">
+            Parent Dashboard
+        </h2>
+
+        <div class="nav-right">
+            <form th:action="@{/api/auth/parent/logout}" method="post">
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- WELCOME HEADING -->
+        <section class="heading">
+
+            <h1>
+                Welcome,
+                <span th:text="${parentName}">Parent</span>
+            </h1>
+
+            <p>
+                Review your student's leave applications before they are
+                forwarded to the hostel administrator for final approval.
+            </p>
+
+        </section>
+
+        <!-- SUCCESS MESSAGE -->
+        <div class="alert alert-success" th:if="${param.success}">
+            Your decision has been submitted successfully.
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <div class="alert alert-error" th:if="${param.error}">
+            The request could not be processed. It may already have been
+            reviewed, or it may not belong to your linked student.
+        </div>
+
+        <!-- LINKED STUDENT INFORMATION -->
+        <section class="student-card">
+
+            <h2>Linked Student Information</h2>
+
+            <div class="student-details">
+
+                <div class="detail-box">
+                    <div class="detail-label">Student Name</div>
+
+                    <div class="detail-value"
+                         th:text="${student.fullName}">
+                        Student Name
+                    </div>
+                </div>
+
+                <div class="detail-box">
+                    <div class="detail-label">Student Email</div>
+
+                    <div class="detail-value"
+                         th:text="${student.email}">
+                        student@example.com
+                    </div>
+                </div>
+
+                <div class="detail-box">
+                    <div class="detail-label">Student Mobile</div>
+
+                    <div class="detail-value"
+                         th:text="${student.mobile}">
+                        Student Mobile
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PENDING LEAVE APPLICATIONS -->
+        <h2 class="section-title">
+            Pending Leave Applications
+        </h2>
+
+        <div th:if="${leaveRequests != null and !#lists.isEmpty(leaveRequests)}">
+
+            <article class="leave-card"
+                     th:each="leave : ${leaveRequests}">
+
+                <div class="leave-header">
+
+                    <div>
+                        <h3>Leave Application</h3>
+
+                        <p class="request-id">
+                            Request ID:
+                            <span th:text="${leave.id}">1</span>
+                        </p>
+                    </div>
+
+                    <span class="status status-pending">
+                        Awaiting Parent Decision
+                    </span>
+
+                </div>
+
+                <!-- LEAVE DETAILS -->
+                <div class="leave-details">
+
+                    <div class="leave-field">
+                        <label>Leave Start Date</label>
+                        <p th:text="${leave.startDate}">2026-10-30</p>
+                    </div>
+
+                    <div class="leave-field">
+                        <label>Return Date</label>
+                        <p th:text="${leave.returnDate}">2026-11-02</p>
+                    </div>
+
+                    <div class="leave-field">
+                        <label>Destination</label>
+                        <p th:text="${leave.destination}">Home</p>
+                    </div>
+
+                    <div class="leave-field">
+                        <label>Emergency Contact</label>
+                        <p th:text="${leave.emergencyContact}">Contact number</p>
+                    </div>
+
+                    <div class="leave-field full">
+                        <label>Reason for Leave</label>
+                        <p th:text="${leave.reason}">Reason</p>
+                    </div>
+
+                </div>
+
+                <!-- APPROVE / REJECT FORMS -->
+                <div class="actions">
+
+                    <form
+                        th:action="@{/api/auth/parent/leave/{id}/decision(id=${leave.id})}"
+                        method="post"
+                        onsubmit="return confirm('Are you sure you want to approve this leave application?');">
+
+                        <input type="hidden"
+                               name="decision"
+                               value="APPROVED">
+
+                        <button type="submit"
+                                class="action-btn approve-btn">
+                            Approve Leave
+                        </button>
+
+                    </form>
+
+                    <form
+                        th:action="@{/api/auth/parent/leave/{id}/decision(id=${leave.id})}"
+                        method="post"
+                        onsubmit="return confirm('Are you sure you want to reject this leave application?');">
+
+                        <input type="hidden"
+                               name="decision"
+                               value="REJECTED">
+
+                        <button type="submit"
+                                class="action-btn reject-btn">
+                            Reject Leave
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state"
+             th:if="${leaveRequests == null or #lists.isEmpty(leaveRequests)}">
+
+            <h3>No Pending Leave Applications</h3>
+
+            <p>
+                There are currently no leave applications awaiting your decision.
+                New applications submitted by your linked student will appear here.
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2026 UrbanNest Hostel Management
+    </footer>
+
+</body>
+</html>

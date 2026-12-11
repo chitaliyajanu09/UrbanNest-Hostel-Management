@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UrbanNest | Add Room</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f0e8;
+            color: #4d4035;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 45px auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #4d4035;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5ddd2;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #7b6d60;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8cec1;
+            border-radius: 8px;
+            outline: none;
+            background: #fffdf9;
+            color: #4d4035;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #8c7865;
+        }
+
+        .hint {
+            font-size: 13px;
+            color: #8a7c70;
+            margin-top: 6px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .save-btn {
+            flex: 1;
+            border: none;
+            background: #4d4035;
+            color: white;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #665548;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            background: #e8dfd2;
+            color: #4d4035;
+            padding: 13px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .cancel-btn:hover {
+            background: #ddd1c2;
+        }
+
+        @media (max-width: 600px) {
+
+            .card {
+                padding: 25px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+<link rel="stylesheet" th:href="@{/css/sidebar-layout.css}">
+</head>
+
+<body class="un-admin-shell">
+<div th:replace="~{fragments/admin-sidebar :: adminSidebar('rooms')}"></div>
+
+<div class="container">
+
+    <a href="/api/admin/rooms" class="back-btn">
+        ← Back to Rooms
+    </a>
+
+
+    <div class="card">
+
+        <h1>🏠 Add New Room</h1>
+
+        <p class="subtitle">
+            Add a new hostel room and manage its bed capacity.
+        </p>
+
+
+        <form
+            th:action="@{/api/admin/rooms/add}"
+            th:object="${room}"
+            method="post">
+
+
+            <!-- ROOM NUMBER -->
+
+            <div class="form-group">
+
+                <label for="roomNumber">
+                    Room Number
+                </label>
+
+                <input
+                    type="text"
+                    id="roomNumber"
+                    th:field="*{roomNumber}"
+                    placeholder="Example: 101"
+                    required>
+
+            </div>
+
+
+            <!-- ROOM TYPE -->
+
+            <div class="form-group">
+
+                <label for="roomType">
+                    Room Type
+                </label>
+
+                <select
+                    id="roomType"
+                    th:field="*{roomType}"
+                    required>
+
+                    <option value="">
+                        Select Room Type
+                    </option>
+
+                    <option value="Single">
+                        Single
+                    </option>
+
+                    <option value="Double">
+                        Double
+                    </option>
+
+                    <option value="Triple">
+                        Triple
+                    </option>
+
+                    <option value="Four Sharing">
+                        Four Sharing
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CAPACITY -->
+
+            <div class="form-group">
+
+                <label for="capacity">
+                    Total Beds
+                </label>
+
+                <input
+                    type="number"
+                    id="capacity"
+                    th:field="*{capacity}"
+                    min="1"
+                    placeholder="Example: 2"
+                    required>
+
+                <div class="hint">
+                    Enter the total number of beds in this room.
+                </div>
+
+            </div>
+
+
+            <!-- OCCUPIED BEDS -->
+
+            <div class="form-group">
+
+                <label for="occupiedBeds">
+                    Occupied Beds
+                </label>
+
+                <input
+                    type="number"
+                    id="occupiedBeds"
+                    th:field="*{occupiedBeds}"
+                    min="0"
+                    value="0"
+                    placeholder="Example: 1"
+                    required>
+
+                <div class="hint">
+                    Enter how many beds are currently occupied.
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <a
+                    href="/api/admin/rooms"
+                    class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="save-btn">
+                    Save Room
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

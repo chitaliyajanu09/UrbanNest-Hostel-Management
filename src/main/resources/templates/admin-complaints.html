@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UrbanNest | Admin Complaints</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f0e9;
+            color: #4b3428;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header p {
+            color: #79695e;
+            margin-top: 8px;
+        }
+
+        .back-btn {
+            background: #4b3428;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 18px rgba(75, 52, 40, 0.07);
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+        }
+
+        .student-info {
+            color: #79695e;
+            line-height: 1.8;
+        }
+
+        .details {
+            background: #f8f5f1;
+            padding: 16px;
+            border-radius: 10px;
+            margin: 16px 0;
+            line-height: 1.7;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 8px;
+            font-weight: bold;
+        }
+
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd0c4;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            background: #4b3428;
+            color: white;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .message {
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            background: #e6f3e7;
+            color: #28612d;
+        }
+
+        .error {
+            background: #fcebea;
+            color: #a52a2a;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #79695e;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+<link rel="stylesheet" th:href="@{/css/sidebar-layout.css}">
+</head>
+
+<body class="un-admin-shell">
+<div th:replace="~{fragments/admin-sidebar :: adminSidebar('complaints')}"></div>
+
+<div class="container">
+
+    <div class="header">
+
+        <div>
+            <h1>Complaint Management</h1>
+
+            <p>
+                Welcome,
+                <strong th:text="${userName}">Admin</strong>
+            </p>
+        </div>
+
+        <a th:href="@{/api/admin/dashboard}" class="back-btn">
+            ← Dashboard
+        </a>
+
+    </div>
+
+    <div th:if="${param.success}" class="message">
+        Complaint updated successfully!
+    </div>
+
+    <div th:if="${param.error}" class="message error">
+        Unable to update complaint. Please try again.
+    </div>
+
+    <div th:if="${#lists.isEmpty(complaints)}" class="card empty">
+        <h3>No Complaints Found</h3>
+        <p>There are currently no student complaints.</p>
+    </div>
+
+    <div th:each="c : ${complaints}" class="card">
+
+        <h3>
+            Complaint #
+            <span th:text="${c.id}">1</span>
+        </h3>
+
+        <div class="student-info">
+
+            <p>
+                Student:
+                <strong th:text="${c.student.fullName}">
+                    Student Name
+                </strong>
+            </p>
+
+            <p>
+                Email:
+                <span th:text="${c.student.email}">
+                    student@email.com
+                </span>
+            </p>
+
+            <p>
+                Category:
+                <strong th:text="${c.category}">
+                    ROOM
+                </strong>
+            </p>
+
+            <p>
+                Submitted:
+                <span th:text="${c.createdAt != null ? #temporals.format(c.createdAt, 'dd-MM-yyyy HH:mm') : '-'}">
+                    Date
+                </span>
+            </p>
+
+        </div>
+
+        <div class="details">
+
+            <p>
+                <strong>Subject:</strong>
+                <span th:text="${c.subject}">Room Problem</span>
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                <span th:text="${c.description}">
+                    Complaint description
+                </span>
+            </p>
+
+            <p>
+                <strong>Current Status:</strong>
+                <span th:text="${c.status}">PENDING</span>
+            </p>
+
+        </div>
+
+        <form th:action="@{/api/admin/complaints/{id}/update(id=${c.id})}"
+              method="post">
+
+            <label>Update Status</label>
+
+            <select name="status" required>
+
+                <option value="PENDING"
+                        th:selected="${c.status == 'PENDING'}">
+                    Pending
+                </option>
+
+                <option value="IN_PROGRESS"
+                        th:selected="${c.status == 'IN_PROGRESS'}">
+                    In Progress
+                </option>
+
+                <option value="RESOLVED"
+                        th:selected="${c.status == 'RESOLVED'}">
+                    Resolved
+                </option>
+
+                <option value="REJECTED"
+                        th:selected="${c.status == 'REJECTED'}">
+                    Rejected
+                </option>
+
+            </select>
+
+            <label>Admin Response</label>
+
+            <textarea
+                name="adminResponse"
+                maxlength="5000"
+                placeholder="Write your response to the student..."
+                th:text="${c.adminResponse}">
+            </textarea>
+
+            <button type="submit">
+                Update Complaint
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

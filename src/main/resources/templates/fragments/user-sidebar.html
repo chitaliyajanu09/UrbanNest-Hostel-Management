@@ -1,0 +1,16 @@
+<aside class="sidebar un-user-sidebar" th:fragment="userSidebar(activePage)">
+  <div class="logo"><div class="logo-circle">UN</div><div><h2>UrbanNest</h2><span>Hostel Management</span></div></div>
+  <nav class="side-nav">
+    <a th:href="@{/api/auth/dashboard}" th:classappend="${activePage == 'dashboard' ? 'active' : ''}"><span>🏠</span>Dashboard</a>
+    <a th:href="@{/api/auth/dashboard#room-details-section}" th:classappend="${activePage == 'room' ? 'active' : ''}"><span>🛏️</span>My Room</a>
+    <a th:href="@{/api/auth/fees}" th:classappend="${activePage == 'fees' ? 'active' : ''}"><span>💰</span>Fees</a>
+    <a th:href="@{/api/auth/mess}" th:classappend="${activePage == 'mess' ? 'active' : ''}"><span>🍽️</span>Mess</a>
+    <a th:href="@{/api/auth/library}" th:classappend="${activePage == 'library' ? 'active' : ''}"><span>📚</span>Library</a>
+    <a th:href="@{/api/auth/laundry}" th:classappend="${activePage == 'laundry' ? 'active' : ''}"><span>🧺</span>Laundry Service</a>
+    <a th:href="@{/api/auth/complaints}" th:classappend="${activePage == 'complaint' ? 'active' : ''}"><span>📝</span>Complaint</a>
+    <a th:href="@{/api/auth/leave}" th:classappend="${activePage == 'leave' ? 'active' : ''}"><span>🗓️</span>Leave Application</a>
+  </nav>
+  <div class="sidebar-bottom"><a href="#user-information"><span>👤</span>Profile</a>
+    <form th:action="@{/api/auth/logout}" method="post"><button type="submit" class="logout"><span>🚪</span>Logout</button></form>
+  </div>
+</aside>

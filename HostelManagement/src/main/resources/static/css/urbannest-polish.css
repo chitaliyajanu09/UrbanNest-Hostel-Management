@@ -1,0 +1,11 @@
+/* Shared UrbanNest visual consistency layer; preserves the existing beige/brown theme. */
+:root { --un-brown:#75563b; --un-brown-dark:#5d432e; --un-cream:#f6f1e9; --un-border:#e5d9ca; }
+html { scroll-behavior:smooth; }
+body { font-family: 'Segoe UI', Arial, sans-serif; }
+button, input, select, textarea { font: inherit; }
+button, .btn, .auth-button, .submit-btn, .back-btn { transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--un-brown); outline-offset:2px; }
+input, select, textarea { max-width:100%; }
+img { max-width:100%; }
+.book-cover { display:none !important; }
+@media (max-width:700px) { .page, .container, .dashboard-container { max-width:100%; } }

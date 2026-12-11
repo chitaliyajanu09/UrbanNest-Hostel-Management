@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Laundry Service | UrbanNest</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --brown-dark: #49382c;
+            --brown: #70543d;
+            --brown-light: #8c6b4f;
+            --background: #f5eee4;
+            --card: #fffaf2;
+            --border: #e4d8c8;
+            --text: #49382c;
+            --muted: #887968;
+            --green: #54734c;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .topbar {
+            background: var(--brown-dark);
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .brand h1 {
+            font-size: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #e4d8c8;
+            margin-top: 4px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .topbar-right span {
+            font-size: 13px;
+        }
+
+        .dashboard-btn {
+            padding: 10px 16px;
+            border-radius: 7px;
+            background: #fffaf2;
+            color: var(--brown-dark);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .dashboard-btn:hover {
+            background: #ead9c4;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 30px auto;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 30px;
+            border-radius: 14px;
+            background: #eadbc8;
+            margin-bottom: 25px;
+        }
+
+        .hero-label {
+            color: var(--brown);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            margin-bottom: 9px;
+        }
+
+        .hero p {
+            color: #74604d;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .hero-icon {
+            width: 75px;
+            height: 75px;
+            background: var(--card);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            flex-shrink: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading {
+            margin-bottom: 22px;
+        }
+
+        .section-heading h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .item-card {
+            border: 1px solid var(--border);
+            background: #fffdf8;
+            border-radius: 10px;
+            padding: 20px;
+            transition: 0.2s;
+        }
+
+        .item-card:hover {
+            border-color: var(--brown-light);
+            transform: translateY(-2px);
+        }
+
+        .item-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .item-card h4 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--brown);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .item-card label {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+
+        .quantity-input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .quantity-input:focus {
+            outline: 2px solid #c8ad8e;
+            border-color: var(--brown);
+        }
+
+        .bill-box {
+            margin-top: 25px;
+            padding: 22px;
+            background: #f1e5d4;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .bill-info span {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .bill-info strong {
+            font-size: 22px;
+            color: var(--brown-dark);
+        }
+
+        .primary-btn {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            background: var(--brown);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            background: var(--brown-dark);
+        }
+
+        .note {
+            margin-top: 13px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .alert {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .success {
+            background: #e5eddf;
+            color: #385b32;
+            border: 1px solid #c8d9bd;
+        }
+
+        .error {
+            background: #f6e2dc;
+            color: #913c2e;
+            border: 1px solid #eac7bd;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        thead {
+            background: #eee1cf;
+        }
+
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            white-space: nowrap;
+            color: var(--brown-dark);
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .bill-id {
+            font-weight: bold;
+            color: var(--brown);
+            white-space: nowrap;
+        }
+
+        .bill-amount {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .item-list span {
+            display: block;
+            margin-bottom: 4px;
+            white-space: nowrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .received {
+            background: #f5e8cb;
+            color: #805d19;
+        }
+
+        .progress {
+            background: #e0e8f2;
+            color: #365a80;
+        }
+
+        .completed,
+        .paid {
+            background: #e0eadb;
+            color: #3c6434;
+        }
+
+        .pending {
+            background: #f5e5d6;
+            color: #8b572c;
+        }
+
+        .empty-state {
+            padding: 40px 15px;
+            text-align: center;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state h4 {
+            margin-bottom: 7px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: var(--brown-dark);
+            color: #e4d8c8;
+            font-size: 12px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 850px) {
+            .items-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 20px;
+            }
+
+            .hero {
+                padding: 22px;
+            }
+
+            .hero h2 {
+                font-size: 24px;
+            }
+
+            .hero-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 26px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bill-box {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .primary-btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+<link rel="stylesheet" th:href="@{/css/sidebar-layout.css}">
+</head>
+
+<body class="un-user-shell">
+<div th:replace="~{fragments/user-sidebar :: userSidebar('laundry')}"></div>
+
+<header class="topbar">
+    <div class="brand">
+        <h1>UrbanNest</h1>
+        <p>Hostel Management System</p>
+    </div>
+
+    <div class="topbar-right">
+        <span>
+            Welcome,
+            <strong th:text="${userName}">Student</strong>
+        </span>
+
+        <a class="dashboard-btn"
+           th:href="@{/api/auth/dashboard}">
+            Dashboard
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div>
+            <div class="hero-label">STUDENT SERVICES</div>
+            <h2>Laundry Service</h2>
+            <p>
+                Manage your laundry orders, calculate your bill
+                and track your order status.
+            </p>
+        </div>
+
+        <div class="hero-icon">🧺</div>
+    </section>
+
+    <div class="alert success" th:if="${param.success}">
+        Laundry order placed successfully!
+    </div>
+
+    <div class="alert error" th:if="${param.error}">
+        Please select at least one item and enter valid quantities.
+    </div>
+
+    <section class="card">
+
+        <div class="section-heading">
+            <h3>Select Laundry Items</h3>
+            <p>Choose the quantity of clothes you want to wash.</p>
+        </div>
+
+        <form th:action="@{/api/auth/laundry/create}"
+              method="post"
+              id="laundryForm">
+
+            <div class="items-grid">
+
+                <div class="item-card">
+                    <div class="item-icon">👔</div>
+                    <h4>Shirt</h4>
+                    <p class="price">₹20 / piece</p>
+                    <label for="shirtQty">Quantity</label>
+                    <input class="quantity-input"
+                           type="number"
+                           id="shirtQty"
+                           name="shirtQty"
+                           min="0"
+                           max="100"
+                           value="0"
+                           data-price="20">
+                </div>
+
+                <div class="item-card">
+                    <div class="item-icon">👖</div>
+                    <h4>Pant / Jeans</h4>
+                    <p class="price">₹30 / piece</p>
+                    <label for="pantQty">Quantity</label>
+                    <input class="quantity-input"
+                           type="number"
+                           id="pantQty"
+                           name="pantQty"
+                           min="0"
+                           max="100"
+                           value="0"
+                           data-price="30">
+                </div>
+
+                <div class="item-card">
+                    <div class="item-icon">👕</div>
+                    <h4>T-shirt</h4>
+                    <p class="price">₹15 / piece</p>
+                    <label for="tshirtQty">Quantity</label>
+                    <input class="quantity-input"
+                           type="number"
+                           id="tshirtQty"
+                           name="tshirtQty"
+                           min="0"
+                           max="100"
+                           value="0"
+                           data-price="15">
+                </div>
+
+                <div class="item-card">
+                    <div class="item-icon">🧻</div>
+                    <h4>Towel</h4>
+                    <p class="price">₹20 / piece</p>
+                    <label for="towelQty">Quantity</label>
+                    <input class="quantity-input"
+                           type="number"
+                           id="towelQty"
+                           name="towelQty"
+                           min="0"
+                           max="100"
+                           value="0"
+                           data-price="20">
+                </div>
+
+                <div class="item-card">
+                    <div class="item-icon">🛏️</div>
+                    <h4>Bedsheet</h4>
+                    <p class="price">₹40 / piece</p>
+                    <label for="bedsheetQty">Quantity</label>
+                    <input class="quantity-input"
+                           type="number"
+                           id="bedsheetQty"
+                           name="bedsheetQty"
+                           min="0"
+                           max="100"
+                           value="0"
+                           data-price="40">
+                </div>
+
+            </div>
+
+            <div class="bill-box">
+                <div class="bill-info">
+                    <span>Total Items</span>
+                    <strong id="totalItems">0</strong>
+                </div>
+
+                <div class="bill-info">
+                    <span>Estimated Bill</span>
+                    <strong id="totalAmount">₹0.00</strong>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Place Laundry Order
+                </button>
+            </div>
+
+            <p class="note">
+                A separate bill ID will be generated after placing
+                your order. Payment status will initially be Pending.
+            </p>
+
+        </form>
+    </section>
+
+    <section class="card">
+
+        <div class="section-heading">
+            <h3>My Laundry Orders</h3>
+            <p>Check your laundry bills and order progress.</p>
+        </div>
+
+        <div class="table-wrapper"
+             th:if="${not #lists.isEmpty(orders)}">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Bill ID</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Total Bill</th>
+                    <th>Order Status</th>
+                    <th>Payment</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="order : ${orders}">
+
+                    <td class="bill-id"
+                        th:text="${'L-' + order.id}">L-1</td>
+
+                    <td th:text="${#temporals.format(order.createdAt, 'dd-MM-yyyy HH:mm')}">
+                        25-10-2026
+                    </td>
+
+                    <td class="item-list">
+                        <span th:if="${order.shirtQty > 0}"
+                              th:text="${'Shirt: ' + order.shirtQty}"></span>
+
+                        <span th:if="${order.pantQty > 0}"
+                              th:text="${'Pant: ' + order.pantQty}"></span>
+
+                        <span th:if="${order.tshirtQty > 0}"
+                              th:text="${'T-shirt: ' + order.tshirtQty}"></span>
+
+                        <span th:if="${order.towelQty > 0}"
+                              th:text="${'Towel: ' + order.towelQty}"></span>
+
+                        <span th:if="${order.bedsheetQty > 0}"
+                              th:text="${'Bedsheet: ' + order.bedsheetQty}"></span>
+                    </td>
+
+                    <td class="bill-amount"
+                        th:text="${'₹' + #numbers.formatDecimal(order.totalAmount, 1, 2)}">
+                        ₹100.00
+                    </td>
+
+                    <td>
+                        <span class="badge"
+                              th:classappend="${order.orderStatus == 'Completed'} ? ' completed' : (${order.orderStatus == 'In Progress'} ? ' progress' : ' received')"
+                              th:text="${order.orderStatus}">
+                            Received
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge"
+                              th:classappend="${order.paymentStatus == 'Paid'} ? ' paid' : ' pending'"
+                              th:text="${order.paymentStatus}">
+                            Pending
+                        </span>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(orders)}">
+
+            <div class="empty-icon">🧺</div>
+            <h4>No Laundry Orders Yet</h4>
+            <p>Your laundry orders will appear here.</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 UrbanNest Hostel Management
+</footer>
+
+<script>
+    const inputs = document.querySelectorAll(".quantity-input");
+    const form = document.getElementById("laundryForm");
+
+    function calculateBill() {
+        let totalItems = 0;
+        let totalAmount = 0;
+
+        inputs.forEach(function (input) {
+            const quantity = Number(input.value || 0);
+            const price = Number(input.dataset.price);
+
+            totalItems += quantity;
+            totalAmount += quantity * price;
+        });
+
+        document.getElementById("totalItems").textContent = totalItems;
+
+        document.getElementById("totalAmount").textContent =
+            "₹" + totalAmount.toFixed(2);
+    }
+
+    inputs.forEach(function (input) {
+        input.addEventListener("input", calculateBill);
+    });
+
+    form.addEventListener("submit", function (event) {
+        let totalItems = 0;
+        let valid = true;
+
+        inputs.forEach(function (input) {
+            const quantity = Number(input.value);
+
+            if (
+                input.value.trim() === "" ||
+                !Number.isInteger(quantity) ||
+                quantity < 0 ||
+                quantity > 100
+            ) {
+                valid = false;
+            }
+
+            totalItems += quantity;
+        });
+
+        if (!valid || totalItems === 0) {
+            event.preventDefault();
+            alert(
+                "Select at least one item and enter quantities between 0 and 100."
+            );
+        }
+    });
+
+    calculateBill();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>UrbanNest | Add Fee</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-dashboard.css}">
+
+    <style>
+
+        /* =====================================================
+           BODY
+           ===================================================== */
+
+        body {
+            margin: 0;
+            background: #f5eee4;
+            color: #3d3025;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        /* =====================================================
+           ADMIN SIDEBAR
+           ===================================================== */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            width: 250px;
+            height: 100vh;
+
+            background: #fffaf3;
+            border-right: 1px solid #e5d8c8;
+
+            display: flex;
+            flex-direction: column;
+
+            padding: 25px 18px;
+
+            box-sizing: border-box;
+
+            z-index: 1000;
+        }
+
+
+        /* =====================================================
+           LOGO
+           ===================================================== */
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 5px 8px 30px;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+
+            background: #8b6f47;
+            color: white;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+            font-weight: bold;
+
+            flex-shrink: 0;
+        }
+
+        .logo-text h2 {
+            font-size: 19px;
+
+            margin: 0 0 3px;
+
+            color: #3d3025;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+
+            color: #8b7d6b;
+
+            margin: 0;
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+           ===================================================== */
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+        .nav-item {
+            text-decoration: none;
+
+            color: #625548;
+
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 13px 14px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            transition: 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background: #f1e7da;
+            color: #49382c;
+        }
+
+        .nav-item.active {
+            background: #8b6f47;
+            color: white;
+        }
+
+        .nav-icon {
+            width: 22px;
+
+            text-align: center;
+
+            font-size: 17px;
+
+            flex-shrink: 0;
+        }
+
+
+        /* =====================================================
+           SIDEBAR BOTTOM
+           ===================================================== */
+
+        .sidebar-bottom {
+            margin-top: auto;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+        .sidebar-bottom a {
+            text-decoration: none;
+
+            padding: 11px 14px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+
+            transition: 0.2s ease;
+        }
+
+        .back-admin {
+            color: #625548;
+            background: #f3eadf;
+        }
+
+        .back-admin:hover {
+            background: #e8dccd;
+        }
+
+        .logout {
+            color: #8b5e50;
+            background: #f7e9e5;
+        }
+
+        .logout:hover {
+            background: #f0d9d3;
+        }
+
+
+        /* =====================================================
+           MAIN CONTENT
+           ===================================================== */
+
+        .main-content {
+            margin-left: 250px;
+
+            min-height: 100vh;
+
+            padding: 35px 45px 30px;
+
+            box-sizing: border-box;
+
+            background: #f5eee4;
+        }
+
+
+        /* =====================================================
+           PAGE CONTAINER
+           ===================================================== */
+
+        .page-container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+
+        /* =====================================================
+           BACK LINK
+           ===================================================== */
+
+        .back-link {
+            display: inline-block;
+
+            margin-bottom: 18px;
+
+            color: #70543d;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+           ===================================================== */
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+
+            color: #30261f;
+
+            font-size: 40px;
+
+            font-weight: 700;
+        }
+
+        .page-header p {
+            margin: 8px 0 0;
+
+            color: #8b7765;
+
+            font-size: 17px;
+        }
+
+
+        /* =====================================================
+           FEE NOTE
+           ===================================================== */
+
+        .fee-note {
+            background: #f1e5d5;
+
+            border-left: 4px solid #a27b55;
+
+            padding: 14px 16px;
+
+            border-radius: 7px;
+
+            color: #5c4a3a;
+
+            margin-bottom: 25px;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           FEE FORM CARD
+           ===================================================== */
+
+        .fee-form-card {
+            width: 100%;
+
+            background: #fffaf2;
+
+            border: 1px solid #e4d8c8;
+
+            border-radius: 16px;
+
+            padding: 30px;
+
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================================
+           FORM GROUP
+           ===================================================== */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #49382c;
+
+            font-weight: 600;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           INPUT + SELECT
+           ===================================================== */
+
+        .form-group input,
+        .form-group select {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 13px 14px;
+
+            border: 1px solid #d9cbb9;
+
+            border-radius: 9px;
+
+            background: #fff;
+
+            color: #49382c;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+
+            border-color: #a27b55;
+
+            box-shadow: 0 0 0 2px rgba(162, 123, 85, 0.10);
+        }
+
+
+        /* =====================================================
+           FORM ROW
+           ===================================================== */
+
+        .form-row {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 18px;
+        }
+
+
+        /* =====================================================
+           FORM HELP
+           ===================================================== */
+
+        .form-help {
+            display: block;
+
+            margin-top: 6px;
+
+            color: #8b7765;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           FORM ACTIONS
+           ===================================================== */
+
+        .form-actions {
+
+            display: flex;
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+
+        /* =====================================================
+           SAVE BUTTON
+           ===================================================== */
+
+        .save-btn {
+
+            border: none;
+
+            background: #70543d;
+
+            color: white;
+
+            padding: 12px 22px;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s ease;
+        }
+
+        .save-btn:hover {
+            background: #5c4532;
+        }
+
+
+        /* =====================================================
+           CANCEL BUTTON
+           ===================================================== */
+
+        .cancel-btn {
+
+            text-decoration: none;
+
+            background: #eee4d7;
+
+            color: #5c4a3a;
+
+            padding: 12px 22px;
+
+            border-radius: 8px;
+
+            font-weight: 600;
+
+            transition: 0.2s ease;
+        }
+
+        .cancel-btn:hover {
+            background: #e3d6c6;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .sidebar {
+                width: 230px;
+            }
+
+            .main-content {
+                margin-left: 230px;
+
+                padding: 30px;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+
+                position: relative;
+
+                width: 100%;
+
+                height: auto;
+
+                min-height: auto;
+
+                border-right: none;
+
+                border-bottom: 1px solid #e5d8c8;
+            }
+
+            .main-content {
+
+                margin-left: 0;
+
+                padding: 25px 18px;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .fee-form-card {
+                padding: 22px 18px;
+            }
+
+            .form-row {
+
+                grid-template-columns: 1fr;
+
+                gap: 0;
+            }
+
+            .form-actions {
+
+                flex-direction: column;
+            }
+
+            .save-btn,
+            .cancel-btn {
+
+                width: 100%;
+
+                text-align: center;
+
+                box-sizing: border-box;
+            }
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+     ===================================================== -->
+
+<aside class="sidebar">
+
+
+    <!-- LOGO -->
+
+    <div class="logo-section">
+
+        <div class="logo">
+            UN
+        </div>
+
+        <div class="logo-text">
+
+            <h2>UrbanNest</h2>
+
+            <p>Hostel Management</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="sidebar-nav">
+
+
+        <a th:href="@{/api/admin/dashboard}"
+           class="nav-item">
+
+            <span class="nav-icon">🏠</span>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <a th:href="@{/api/admin/students}"
+           class="nav-item">
+
+            <span class="nav-icon">👨‍🎓</span>
+
+            <span>Students</span>
+
+        </a>
+
+
+        <a th:href="@{/api/admin/library}"
+           class="nav-item">
+
+            <span class="nav-icon">📚</span>
+
+            <span>Library</span>
+
+        </a>
+
+
+        <a th:href="@{/api/admin/rooms}"
+           class="nav-item">
+
+            <span class="nav-icon">🛏️</span>
+
+            <span>Rooms</span>
+
+        </a>
+
+
+        <a th:href="@{/api/admin/mess}"
+           class="nav-item">
+
+            <span class="nav-icon">🍽️</span>
+
+            <span>Mess</span>
+
+        </a>
+
+
+        <a th:href="@{/api/admin/fees}"
+           class="nav-item active">
+
+            <span class="nav-icon">💰</span>
+
+            <span>Fees</span>
+
+        </a>
+
+
+        <a th:href="@{/api/admin/complaints}"
+           class="nav-item">
+
+            <span class="nav-icon">📝</span>
+
+            <span>Complaints</span>
+
+        </a>
+
+
+    </nav>
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <a th:href="@{/api/admin/dashboard}"
+           class="back-admin">
+
+            ← Admin Dashboard
+
+        </a>
+
+
+        <a th:href="@{/api/auth/login}"
+           class="logout">
+
+            🚪 Logout
+
+        </a>
+
+    </div>
+
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+     ===================================================== -->
+
+<main class="main-content">
+
+
+    <div class="page-container">
+
+
+        <!-- BACK -->
+
+        <a class="back-link"
+           th:href="@{/api/admin/fees}">
+
+            ← Back to Fees
+
+        </a>
+
+
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <h1>
+                💰 Add Student Fee
+            </h1>
+
+            <p>
+                Add hostel or other fee details for a student.
+            </p>
+
+        </div>
+
+
+
+        <!-- NOTE -->
+
+        <div class="fee-note">
+
+            💡 <strong>Note:</strong>
+
+            Pending amount and payment status will be calculated
+            automatically from Total Amount and Paid Amount.
+
+        </div>
+
+
+
+        <!-- =================================================
+             FEE FORM
+             ================================================= -->
+
+        <div class="fee-form-card">
+
+
+            <form
+                th:action="@{/api/admin/fees/add}"
+                th:object="${fee}"
+                method="post">
+
+
+                <!-- STUDENT -->
+
+                <div class="form-group">
+
+                    <label for="student">
+                        Select Student
+                    </label>
+
+                    <select
+                        id="student"
+                        name="userId"
+                        required>
+
+                        <option value="">
+                            -- Select Student --
+                        </option>
+
+                        <option
+                            th:each="student : ${students}"
+                            th:value="${student.id}"
+                            th:text="${student.fullName + ' (' + student.email + ')'}">
+
+                            Janu Chitaliya (janu@example.com)
+
+                        </option>
+
+                    </select>
+
+                    <span class="form-help">
+
+                        Select the student for whom you want to add the fee.
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- FEE TYPE -->
+
+                <div class="form-group">
+
+                    <label for="feeType">
+                        Fee Type
+                    </label>
+
+                    <select
+                        id="feeType"
+                        th:field="*{feeType}"
+                        required>
+
+                        <option value="">
+                            -- Select Fee Type --
+                        </option>
+
+                        <option value="Hostel Fee">
+                            Hostel Fee
+                        </option>
+
+                        <option value="Mess Fee">
+                            Mess Fee
+                        </option>
+
+                        <option value="Security Deposit">
+                            Security Deposit
+                        </option>
+
+                        <option value="Maintenance Fee">
+                            Maintenance Fee
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- AMOUNT -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label for="totalAmount">
+                            Total Amount (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="totalAmount"
+                            th:field="*{totalAmount}"
+                            min="0"
+                            step="0.01"
+                            placeholder="50000"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="paidAmount">
+                            Paid Amount (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="paidAmount"
+                            th:field="*{paidAmount}"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                            placeholder="30000"
+                            required>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- DUE DATE -->
+
+                <div class="form-group">
+
+                    <label for="dueDate">
+                        Due Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="dueDate"
+                        th:field="*{dueDate}"
+                        required>
+
+                </div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div class="form-actions">
+
+
+                    <button
+                        type="submit"
+                        class="save-btn">
+
+                        💾 Save Fee
+
+                    </button>
+
+
+                    <a
+                        class="cancel-btn"
+                        th:href="@{/api/admin/fees}">
+
+                        Cancel
+
+                    </a>
+
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

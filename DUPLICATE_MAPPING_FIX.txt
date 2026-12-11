@@ -1,0 +1,21 @@
+UrbanNest - Duplicate GET / mapping fix
+
+Cause:
+PageController#home() and AuthController#homePage() were both mapped to GET /.
+Spring MVC cannot register two controller methods for the same route.
+
+Fix applied:
+- PageController keeps GET / as the main landing page route.
+- AuthController#homePage() now uses GET /home.
+- The generated target/ folder was removed so Eclipse/Maven performs a clean compile.
+
+In Eclipse:
+1. Extract this ZIP to a NEW folder (do not overwrite the old extracted folder).
+2. File > Import > Existing Maven Projects; select the HostelManagement folder.
+3. Right-click project > Maven > Update Project.
+4. Project > Clean... > select HostelManagement > Clean.
+5. Run HostelManagementApplication.java as Spring Boot App.
+
+If you continue using your existing workspace project instead:
+Open src/main/java/com/hostel/controller/AuthController.java and change its homePage mapping
+from @GetMapping("/") to @GetMapping("/home"), then Project > Clean and run again.

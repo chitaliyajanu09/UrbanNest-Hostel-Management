@@ -1,0 +1,12 @@
+UrbanNest UI update
+
+- Added shared Admin sidebar fragment for admin dashboard and all admin module pages (including add/edit screens).
+- Added shared Student/User sidebar fragment for dashboard and student modules: Library, Mess, Fees, Complaint, Leave and Laundry.
+- Sidebars remain fixed while their navigation links scroll; logout remains anchored at the bottom on desktop.
+- Preserved existing role color palettes: Admin light beige/brown; Student dark brown/beige.
+- Admin profile text is hidden so only the circular A avatar remains.
+- Admin Mess page keeps the top page header and hides the duplicate inner "Mess Menu" title while retaining its menu description, count and actions.
+- Password eye behavior corrected: closed-eye icon means password hidden; open-eye icon means password visible.
+
+Import into Eclipse as an Existing Maven Project, then Maven > Update Project and Project > Clean.
+Build could not be verified in this environment because Maven Wrapper distribution download was unavailable. Verify startup locally in Eclipse.

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints | UrbanNest</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f1e9;
+            color: #40352c;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #4b382b;
+            color: white;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 750;
+            letter-spacing: .3px;
+        }
+
+        .brand span {
+            color: #e6c99a;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            background: #72543f;
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .back-btn:hover {
+            background: #987451;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1150px;
+            margin: 38px auto;
+            padding: 0 22px;
+        }
+
+        /* PAGE HEADING */
+        .page-heading {
+            margin-bottom: 27px;
+        }
+
+        .eyebrow {
+            color: #a4774e;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading h1 {
+            font-size: 32px;
+            color: #493729;
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: #827568;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* CARDS */
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 17px;
+            margin-bottom: 28px;
+            border: 1px solid #eee5da;
+            box-shadow: 0 7px 24px rgba(70, 50, 30, .06);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 24px;
+        }
+
+        .heading-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4eadc;
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .card h2 {
+            color: #493729;
+            font-size: 21px;
+        }
+
+        .card-subtitle {
+            color: #958577;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* FORM */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-weight: 650;
+            font-size: 14px;
+            margin-bottom: 9px;
+            color: #594330;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #e3d8ca;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            background: #fffdfb;
+            color: #40352c;
+            transition: .2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #987451;
+            box-shadow: 0 0 0 3px rgba(152, 116, 81, .12);
+            background: #fff;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #b2a69a;
+        }
+
+        textarea {
+            min-height: 135px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .submit-btn {
+            background: #76543b;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .submit-btn:hover {
+            background: #533c2b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(83, 60, 43, .2);
+        }
+
+        /* ALERT MESSAGES */
+        .alert {
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .success {
+            background: #e5f5e9;
+            color: #24713a;
+            border: 1px solid #c7e9cf;
+        }
+
+        .error {
+            background: #fde9e7;
+            color: #a52c24;
+            border: 1px solid #f4ceca;
+        }
+
+        /* TABLE */
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid #eee7df;
+            border-radius: 11px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th,
+        td {
+            padding: 16px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee7df;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f5eee5;
+            color: #594330;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            font-weight: 750;
+        }
+
+        td {
+            font-size: 13px;
+            color: #665443;
+        }
+
+        tbody tr:hover {
+            background: #fdfaf6;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* STATUS BADGES */
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #fff1d6;
+            color: #956000;
+        }
+
+        .in-progress {
+            background: #e1efff;
+            color: #185a9d;
+        }
+
+        .resolved {
+            background: #e0f5e5;
+            color: #26713b;
+        }
+
+        .rejected {
+            background: #fde5e5;
+            color: #a12d2d;
+        }
+
+        .response {
+            max-width: 230px;
+            min-width: 150px;
+            white-space: normal;
+            line-height: 1.5;
+            color: #665443;
+        }
+
+        /* EMPTY STATE */
+        .empty {
+            text-align: center;
+            padding: 48px 20px;
+            background: #fcfaf7;
+            border: 1px dashed #d9c9b7;
+            border-radius: 12px;
+        }
+
+        .empty-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .empty h3 {
+            color: #594330;
+            margin-bottom: 7px;
+            font-size: 18px;
+        }
+
+        .empty p {
+            color: #958577;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 23px;
+            color: #8b8075;
+            font-size: 13px;
+            border-top: 1px solid #e5d9ca;
+            margin-top: 35px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .page-heading h1 {
+                font-size: 26px;
+            }
+
+            .card {
+                padding: 21px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">Urban<span>Nest</span></div>
+
+    <a th:href="@{/api/auth/dashboard}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+</nav>
+
+<div class="container">
+
+    <div class="page-heading">
+        <div class="eyebrow">STUDENT SUPPORT</div>
+
+        <h1>Complaint Management</h1>
+
+        <p>
+            Hello, <strong th:text="${userName}">Student</strong>!
+            Submit your hostel-related complaint and track its status.
+        </p>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <div class="alert success" th:if="${param.success}">
+        ✓ Your complaint has been submitted successfully!
+    </div>
+
+    <!-- ERROR MESSAGE -->
+    <div class="alert error" th:if="${param.error}">
+        ⚠ Unable to submit your complaint. Please check your details and try again.
+    </div>
+
+    <!-- SUBMIT COMPLAINT -->
+    <div class="card">
+
+        <div class="card-heading">
+            <div class="heading-icon">📝</div>
+
+            <div>
+                <h2>Submit a New Complaint</h2>
+                <p class="card-subtitle">
+                    Tell us about the issue you are facing.
+                </p>
+            </div>
+        </div>
+
+        <form th:action="@{/api/auth/complaints/submit}" method="post">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="category">Complaint Category *</label>
+
+                    <select id="category" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="ROOM">Room</option>
+                        <option value="MESS">Mess / Food</option>
+                        <option value="CLEANING">Cleaning</option>
+                        <option value="LAUNDRY">Laundry</option>
+                        <option value="MAINTENANCE">Maintenance</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Complaint Subject *</label>
+
+                    <input type="text"
+                           id="subject"
+                           name="subject"
+                           placeholder="Enter complaint subject"
+                           maxlength="150"
+                           required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Complaint Description *</label>
+
+                    <textarea id="description"
+                              name="description"
+                              placeholder="Describe your complaint in detail..."
+                              required></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Complaint →
+            </button>
+
+        </form>
+    </div>
+
+    <!-- COMPLAINT HISTORY -->
+    <div class="card">
+
+        <div class="card-heading">
+            <div class="heading-icon">📋</div>
+
+            <div>
+                <h2>My Complaint History</h2>
+                <p class="card-subtitle">
+                    Track your submitted complaints and admin responses.
+                </p>
+            </div>
+        </div>
+
+        <div class="table-wrapper"
+             th:if="${complaints != null and !complaints.isEmpty()}">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Admin Response</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="c : ${complaints}">
+
+                    <td th:text="${c.id}">1</td>
+
+                    <td th:text="${c.category}">ROOM</td>
+
+                    <td th:text="${c.subject}">Room issue</td>
+
+                    <td th:text="${#temporals.format(c.createdAt, 'dd-MM-yyyy HH:mm')}">
+                        01-01-2026
+                    </td>
+
+                    <td>
+                        <span class="status"
+                              th:classappend="${c.status == 'PENDING' ? ' pending' :
+                                               c.status == 'IN_PROGRESS' ? ' in-progress' :
+                                               c.status == 'RESOLVED' ? ' resolved' :
+                                               ' rejected'}"
+                              th:text="${c.status}">
+                            PENDING
+                        </span>
+                    </td>
+
+                    <td class="response">
+                        <span th:if="${c.adminResponse != null and !c.adminResponse.isEmpty()}"
+                              th:text="${c.adminResponse}">
+                        </span>
+
+                        <span th:if="${c.adminResponse == null or c.adminResponse.isEmpty()}">
+                            No response yet
+                        </span>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="empty"
+             th:if="${complaints == null or complaints.isEmpty()}">
+
+            <div class="empty-icon">📭</div>
+            <h3>No Complaints Yet</h3>
+            <p>You have not submitted any complaints.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    © 2026 UrbanNest Hostel Management. All Rights Reserved.
+</div>
+
+</body>
+</html>

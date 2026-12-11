@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parent Login | UrbanNest</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f4ef;
+            color: #352d27;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: #49382e;
+            color: white;
+            padding: 20px 35px;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #e7bd8d;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 16px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(53, 45, 39, 0.09);
+        }
+
+        .icon {
+            width: 65px;
+            height: 65px;
+            background: #f4e8da;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #796d63;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d8cec3;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #91694c;
+            box-shadow: 0 0 0 3px rgba(145, 105, 76, 0.12);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #74513b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .login-btn:hover {
+            background: #573b2a;
+        }
+
+        .alert {
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .alert-error {
+            background: #fdebea;
+            color: #9d2929;
+            border: 1px solid #f2c2bf;
+        }
+
+        .alert-success {
+            background: #e5f5e9;
+            color: #216738;
+            border: 1px solid #b8e0c2;
+        }
+
+        .info-box {
+            margin-top: 24px;
+            padding: 15px;
+            background: #f7f0e7;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #796d63;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            color: #85776b;
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 18px 20px;
+            }
+
+            .login-card {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">Urban<span>Nest</span></div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="login-card">
+
+            <div class="icon">👨‍👩‍👧</div>
+
+            <h1>Parent Login</h1>
+
+            <p class="subtitle">
+                Welcome to UrbanNest Hostel Management.
+                Log in to review your student's leave applications
+                and provide your approval.
+            </p>
+
+            <!-- Login error -->
+            <div class="alert alert-error"
+                 th:if="${param.error}">
+                Invalid email or password. Please try again.
+            </div>
+
+            <!-- Logout or information message -->
+            <div class="alert alert-success"
+                 th:if="${param.logout}">
+                You have been logged out successfully.
+            </div>
+
+            <!-- Login form -->
+            <form th:action="@{/api/auth/parent/login}"
+                  method="post">
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your registered email"
+                        autocomplete="username"
+                        maxlength="150"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login as Parent
+                </button>
+
+            </form>
+
+            <div class="info-box">
+                <strong>Note:</strong>
+                Parent accounts are created by the hostel administrator.
+                Use the email address and password provided to you.
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 UrbanNest Hostel Management
+    </footer>
+
+<script src="/js/auth.js"></script>
+</body>
+
+</html>

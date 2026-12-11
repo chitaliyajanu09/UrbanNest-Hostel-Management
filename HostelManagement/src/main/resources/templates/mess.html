@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UrbanNest | Mess</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5eee4;
+            color: #49382c;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================== */
+
+        .sidebar {
+            width: 250px;
+            background: #49382c;
+            color: white;
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .logo-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #a27b55;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .logo h2 {
+            font-size: 18px;
+        }
+
+        .logo p {
+            font-size: 11px;
+            color: #d8cabb;
+            margin-top: 3px;
+        }
+
+        .side-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .side-nav a {
+            color: #e9ded2;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .side-nav a:hover {
+            background: #5d4737;
+        }
+
+        .side-nav a.active {
+            background: #70543d;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .sidebar-bottom a {
+            color: #e9ded2;
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+            padding: 12px 14px;
+        }
+
+        /* =========================
+           MAIN
+        ========================== */
+
+        .main-content {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            color: #49382c;
+            font-size: 28px;
+        }
+
+        .welcome {
+            color: #8b7765;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .profile {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #a27b55;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* =========================
+           INFO CARD
+        ========================== */
+
+        .intro-card {
+            background: #70543d;
+            color: white;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .intro-card h2 {
+            margin-bottom: 7px;
+            font-size: 21px;
+        }
+
+        .intro-card p {
+            color: #eee2d6;
+            font-size: 14px;
+        }
+
+        /* =========================
+           MENU TABLE
+        ========================== */
+
+        .menu-card {
+            background: #fffaf4;
+            border: 1px solid #e4d8c8;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            color: #49382c;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        .menu-table th {
+            background: #f1e5d5;
+            color: #49382c;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .menu-table td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #e4d8c8;
+            color: #5c4a3a;
+            font-size: 14px;
+            vertical-align: top;
+        }
+
+        .menu-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .day-badge {
+            display: inline-block;
+            background: #70543d;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .meal-box {
+            line-height: 1.5;
+        }
+
+        .meal-label {
+            display: none;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================== */
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: #49382c;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #8b7765;
+            font-size: 14px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .side-nav {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+
+            .side-nav a {
+                white-space: nowrap;
+            }
+
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+</head>
+
+
+<body>
+
+<div class="layout">
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-circle">
+                UN
+            </div>
+
+            <div>
+                <h2>UrbanNest</h2>
+                <p>Hostel Management</p>
+            </div>
+
+        </div>
+
+
+        <nav class="side-nav">
+
+            <a href="/api/auth/dashboard">
+                🏠 Dashboard
+            </a>
+
+            <a href="/api/auth/library">
+                📚 Library
+            </a>
+
+            <a href="/api/auth/fees">
+                💰 Fees
+            </a>
+
+            <a href="/api/auth/mess"
+               class="active">
+                🍽 Mess
+            </a>
+
+            <a href="#">
+                🛏 My Room
+            </a>
+
+            <a href="#">
+                📝 Complaint
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/api/auth/login">
+                ↩ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>Mess Menu</h1>
+
+                <p class="welcome">
+                    Welcome,
+                    <strong th:text="${userName}">
+                        Student
+                    </strong>
+                </p>
+
+            </div>
+
+
+            <div class="profile">
+
+                <span
+                    th:text="${userName != null ? userName.substring(0,1).toUpperCase() : 'U'}">
+                    U
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             INTRO
+        ========================== -->
+
+        <div class="intro-card">
+
+            <h2>🍽 Today's Mess Schedule</h2>
+
+            <p>
+                Check the weekly breakfast, lunch and dinner
+                menu provided by UrbanNest Hostel.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             MENU
+        ========================== -->
+
+        <div class="menu-card"
+             th:if="${menus != null and !menus.isEmpty()}">
+
+            <h2 class="section-title">
+                Weekly Menu
+            </h2>
+
+
+            <div class="table-wrapper">
+
+                <table class="menu-table">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Day</th>
+
+                        <th>Breakfast</th>
+
+                        <th>Lunch</th>
+
+                        <th>Dinner</th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    <!--
+                        DATABASE SE DATA
+                    -->
+
+                    <tr th:each="menu : ${menus}">
+
+                        <!-- DAY -->
+
+                        <td>
+
+                            <span class="day-badge"
+                                  th:text="${menu.day}">
+                                Monday
+                            </span>
+
+                        </td>
+
+
+                        <!-- BREAKFAST -->
+
+                        <td>
+
+                            <div class="meal-box"
+                                 th:text="${menu.breakfast}">
+                                -
+                            </div>
+
+                        </td>
+
+
+                        <!-- LUNCH -->
+
+                        <td>
+
+                            <div class="meal-box"
+                                 th:text="${menu.lunch}">
+                                -
+                            </div>
+
+                        </td>
+
+
+                        <!-- DINNER -->
+
+                        <td>
+
+                            <div class="meal-box"
+                                 th:text="${menu.dinner}">
+                                -
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             EMPTY STATE
+        ========================== -->
+
+        <div class="menu-card"
+             th:if="${menus == null or menus.isEmpty()}">
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🍽️
+                </div>
+
+                <h3>
+                    Mess Menu Not Available
+                </h3>
+
+                <p>
+                    The mess menu has not been added yet.
+                    Please check again later.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

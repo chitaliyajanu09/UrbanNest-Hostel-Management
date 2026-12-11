@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>UrbanNest | Add Mess Menu</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-dashboard.css}">
+
+    <style>
+
+        /* =====================================================
+           BODY
+           ===================================================== */
+
+        body {
+            margin: 0;
+            background: #f5eee4;
+            color: #3d3025;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        /* =====================================================
+           ADMIN SIDEBAR
+           ===================================================== */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            width: 250px;
+            height: 100vh;
+
+            background: #fffaf3;
+            border-right: 1px solid #e5d8c8;
+
+            display: flex;
+            flex-direction: column;
+
+            padding: 25px 18px;
+
+            box-sizing: border-box;
+
+            z-index: 1000;
+        }
+
+
+        /* =====================================================
+           LOGO
+           ===================================================== */
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 5px 8px 30px;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+
+            background: #8b6f47;
+            color: white;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+            font-weight: bold;
+
+            flex-shrink: 0;
+        }
+
+        .logo-text h2 {
+            font-size: 19px;
+
+            margin: 0 0 3px;
+
+            color: #3d3025;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+
+            color: #8b7d6b;
+
+            margin: 0;
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+           ===================================================== */
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+        .nav-item {
+            text-decoration: none;
+
+            color: #625548;
+
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 13px 14px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            transition: 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background: #f1e7da;
+            color: #49382c;
+        }
+
+        .nav-item.active {
+            background: #8b6f47;
+            color: white;
+        }
+
+        .nav-icon {
+            width: 22px;
+
+            text-align: center;
+
+            font-size: 17px;
+
+            flex-shrink: 0;
+        }
+
+
+        /* =====================================================
+           SIDEBAR BOTTOM
+           ===================================================== */
+
+        .sidebar-bottom {
+            margin-top: auto;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+        .sidebar-bottom a {
+            text-decoration: none;
+
+            padding: 11px 14px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+
+            transition: 0.2s ease;
+        }
+
+        .back-admin {
+            color: #625548;
+            background: #f3eadf;
+        }
+
+        .back-admin:hover {
+            background: #e8dccd;
+        }
+
+        .logout {
+            color: #8b5e50;
+            background: #f7e9e5;
+        }
+
+        .logout:hover {
+            background: #f0d9d3;
+        }
+
+
+        /* =====================================================
+           MAIN CONTENT
+           ===================================================== */
+
+        .main-content {
+            margin-left: 250px;
+
+            min-height: 100vh;
+
+            padding: 35px 45px 30px;
+
+            box-sizing: border-box;
+
+            background: #f5eee4;
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+           ===================================================== */
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: #30261f;
+
+            margin: 0 0 6px;
+
+            font-size: 40px;
+
+            font-weight: 700;
+        }
+
+        .page-header p {
+            color: #8b7765;
+
+            font-size: 17px;
+
+            margin: 0;
+        }
+
+
+        /* =====================================================
+           FORM CARD
+           ===================================================== */
+
+        .form-card {
+            width: 100%;
+            max-width: 850px;
+
+            background: #fffaf4;
+
+            border: 1px solid #eadfce;
+
+            border-radius: 16px;
+
+            padding: 30px;
+
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================================
+           FORM GROUP
+           ===================================================== */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #49382c;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           INPUT + SELECT
+           ===================================================== */
+
+        .form-group input,
+        .form-group select {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 13px 14px;
+
+            border: 1px solid #eadfce;
+
+            border-radius: 9px;
+
+            background: #fff;
+
+            color: #49382c;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+
+            border-color: #a27b55;
+
+            box-shadow: 0 0 0 2px rgba(162, 123, 85, 0.10);
+        }
+
+
+        /* =====================================================
+           FORM ROW
+           ===================================================== */
+
+        .form-row {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 20px;
+        }
+
+
+        /* =====================================================
+           MEAL TITLE
+           ===================================================== */
+
+        .meal-title {
+
+            margin-top: 28px;
+
+            margin-bottom: 18px;
+
+            padding-bottom: 10px;
+
+            border-bottom: 1px solid #eadfce;
+
+            color: #70543d;
+
+            font-size: 20px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           FORM ACTIONS
+           ===================================================== */
+
+        .form-actions {
+
+            display: flex;
+
+            gap: 12px;
+
+            margin-top: 30px;
+        }
+
+
+        /* =====================================================
+           SAVE BUTTON
+           ===================================================== */
+
+        .save-btn {
+
+            border: none;
+
+            background: #a27b55;
+
+            color: white;
+
+            padding: 12px 24px;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s ease;
+        }
+
+        .save-btn:hover {
+            background: #896441;
+        }
+
+
+        /* =====================================================
+           CANCEL BUTTON
+           ===================================================== */
+
+        .cancel-btn {
+
+            text-decoration: none;
+
+            background: #eadfce;
+
+            color: #49382c;
+
+            padding: 12px 24px;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition: 0.2s ease;
+        }
+
+        .cancel-btn:hover {
+            background: #dfd0bd;
+        }
+
+
+        /* =====================================================
+           FOOTER
+           ===================================================== */
+
+        footer {
+
+            text-align: center;
+
+            margin-top: 30px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #dfd2c3;
+
+            color: #8b7765;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .sidebar {
+                width: 230px;
+            }
+
+            .main-content {
+                margin-left: 230px;
+
+                padding: 30px;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+
+                position: relative;
+
+                width: 100%;
+
+                height: auto;
+
+                min-height: auto;
+
+                border-right: none;
+
+                border-bottom: 1px solid #e5d8c8;
+            }
+
+            .main-content {
+
+                margin-left: 0;
+
+                padding: 25px 18px;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .form-card {
+                padding: 22px 18px;
+            }
+
+            .form-row {
+
+                grid-template-columns: 1fr;
+
+                gap: 0;
+            }
+
+            .form-actions {
+
+                flex-direction: column;
+            }
+
+            .save-btn,
+            .cancel-btn {
+
+                width: 100%;
+
+                text-align: center;
+
+                box-sizing: border-box;
+            }
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+<link rel="stylesheet" th:href="@{/css/sidebar-layout.css}">
+</head>
+
+
+<body class="un-admin-shell">
+
+
+<!-- =====================================================
+     SIDEBAR
+     ===================================================== -->
+
+<div th:replace="~{fragments/admin-sidebar :: adminSidebar('mess')}"></div>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+     ===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <h1>
+            Add Mess Menu
+        </h1>
+
+        <p>
+            Add breakfast, lunch and dinner menu for a day.
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         FORM CARD
+         ================================================= -->
+
+    <div class="form-card">
+
+
+        <form
+            th:action="@{/api/admin/mess/add}"
+            th:object="${menu}"
+            method="post">
+
+
+            <!-- DAY -->
+
+            <div class="form-group">
+
+                <label for="day">
+                    Select Day
+                </label>
+
+                <select
+                    id="day"
+                    th:field="*{day}"
+                    required>
+
+                    <option value="">
+                        Select Day
+                    </option>
+
+                    <option value="Monday">
+                        Monday
+                    </option>
+
+                    <option value="Tuesday">
+                        Tuesday
+                    </option>
+
+                    <option value="Wednesday">
+                        Wednesday
+                    </option>
+
+                    <option value="Thursday">
+                        Thursday
+                    </option>
+
+                    <option value="Friday">
+                        Friday
+                    </option>
+
+                    <option value="Saturday">
+                        Saturday
+                    </option>
+
+                    <option value="Sunday">
+                        Sunday
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- MEALS -->
+
+            <h2 class="meal-title">
+                🍽️ Daily Meals
+            </h2>
+
+
+            <div class="form-row">
+
+
+                <!-- BREAKFAST -->
+
+                <div class="form-group">
+
+                    <label for="breakfast">
+                        Breakfast
+                    </label>
+
+                    <input
+                        type="text"
+                        id="breakfast"
+                        th:field="*{breakfast}"
+                        placeholder="e.g. Poha, Tea"
+                        required>
+
+                </div>
+
+
+                <!-- LUNCH -->
+
+                <div class="form-group">
+
+                    <label for="lunch">
+                        Lunch
+                    </label>
+
+                    <input
+                        type="text"
+                        id="lunch"
+                        th:field="*{lunch}"
+                        placeholder="e.g. Dal, Rice, Roti, Sabji"
+                        required>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DINNER -->
+
+            <div class="form-group">
+
+                <label for="dinner">
+                    Dinner
+                </label>
+
+                <input
+                    type="text"
+                    id="dinner"
+                    th:field="*{dinner}"
+                    placeholder="e.g. Roti, Sabji, Dal"
+                    required>
+
+            </div>
+
+
+
+            <!-- BUTTONS -->
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    class="save-btn">
+
+                    Save Menu
+
+                </button>
+
+
+                <a
+                    href="/api/admin/mess"
+                    class="cancel-btn">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 UrbanNest Hostel Management
+
+    </footer>
+
+
+</main>
+
+
+</body>
+
+</html>

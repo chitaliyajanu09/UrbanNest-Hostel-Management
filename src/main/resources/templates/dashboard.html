@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanNest | Student Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+<link rel="stylesheet" th:href="@{/css/sidebar-layout.css}">
+</head>
+
+<body class="un-user-shell">
+
+<!-- ================= SIDEBAR ================= -->
+<div th:replace="~{fragments/user-sidebar :: userSidebar('dashboard')}"></div>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+<main class="main-content">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+
+        <div>
+            <span class="welcome-small">STUDENT DASHBOARD</span>
+
+            <h1>
+                Welcome,
+                <span th:text="${userName}">Student</span>
+                👋
+            </h1>
+        </div>
+
+        <div class="profile">
+
+            <div>
+                <strong th:text="${userName}">Student Name</strong>
+                <span th:text="${userRole}">USER</span>
+            </div>
+
+            <div class="profile-avatar">
+                <span th:text="${userName != null and !userName.isEmpty() ? userName.substring(0,1).toUpperCase() : 'U'}">U</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME CARD -->
+    <section class="welcome-card">
+
+        <div>
+            <span>WELCOME TO URBANNEST</span>
+
+            <h2>Your Home Away From Home</h2>
+
+            <p>
+                Manage your hostel room, fees, mess,
+                library, laundry, leave requests and complaints
+                from one place.
+            </p>
+        </div>
+
+        <div class="welcome-icon">🏠</div>
+
+    </section>
+
+
+    <!-- USER INFORMATION -->
+    <section class="modules" id="user-information">
+
+        <div class="section-title">
+            <span>ACCOUNT</span>
+            <h2>My Information</h2>
+        </div>
+
+        <div class="user-info">
+
+            <div class="user-info-card">
+                <span>FULL NAME</span>
+                <h3 th:text="${userName}">Student Name</h3>
+            </div>
+
+            <div class="user-info-card">
+                <span>EMAIL</span>
+                <h3 th:text="${userEmail}">student@email.com</h3>
+            </div>
+
+            <div class="user-info-card">
+                <span>MOBILE</span>
+                <h3 th:text="${userMobile}">0000000000</h3>
+            </div>
+
+            <div class="user-info-card">
+                <span>ACCOUNT TYPE</span>
+                <h3 th:text="${userRole}">USER</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOSTEL MODULES -->
+    <section class="modules" id="hostel-modules">
+
+        <div class="section-title">
+            <span>HOSTEL SERVICES</span>
+            <h2>My Hostel Modules</h2>
+            <p>Access your hostel services quickly.</p>
+        </div>
+
+        <div class="module-grid">
+
+            <a href="#room-details-section" class="module-card">
+                <div class="module-icon">🛏️</div>
+                <h3>My Room</h3>
+                <p>View your room and accommodation details.</p>
+                <span class="module-link">View Details →</span>
+            </a>
+
+            <a th:href="@{/api/auth/fees}" class="module-card">
+                <div class="module-icon">💰</div>
+                <h3>Fees</h3>
+                <p>View your hostel fee and payment information.</p>
+                <span class="module-link">Open Fees →</span>
+            </a>
+
+            <a th:href="@{/api/auth/mess}" class="module-card">
+                <div class="module-icon">🍽️</div>
+                <h3>Mess</h3>
+                <p>View hostel mess and meal information.</p>
+                <span class="module-link">Open Mess →</span>
+            </a>
+
+            <a th:href="@{/api/auth/library}" class="module-card">
+                <div class="module-icon">📚</div>
+                <h3>Library</h3>
+                <p>Access library and study-related services.</p>
+                <span class="module-link">Open Library →</span>
+            </a>
+
+            <a th:href="@{/api/auth/laundry}" class="module-card">
+                <div class="module-icon">🧺</div>
+                <h3>Laundry Service</h3>
+                <p>Manage your laundry orders and bills.</p>
+                <span class="module-link">Open Laundry →</span>
+            </a>
+
+            <a th:href="@{/api/auth/complaints}" class="module-card">
+                <div class="module-icon">📝</div>
+                <h3>Complaint</h3>
+                <p>Report hostel-related problems and track their status.</p>
+                <span class="module-link">Manage Complaints →</span>
+            </a>
+
+            <a th:href="@{/api/auth/leave}" class="module-card">
+                <div class="module-icon">🗓️</div>
+                <h3>Leave Application</h3>
+                <p>
+                    Apply for leave and track parent and
+                    admin approval status.
+                </p>
+                <span class="module-link">Apply for Leave →</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ROOM INFORMATION -->
+    <section class="modules" id="room-details-section">
+
+        <div class="section-title">
+            <span>ACCOMMODATION</span>
+            <h2>My Room Details</h2>
+        </div>
+
+        <div class="user-info">
+
+            <div class="user-info-card">
+                <span>ROOM NUMBER</span>
+                <h3 th:text="${room != null ? room.roomNumber : 'Not Assigned'}">
+                    Not Assigned
+                </h3>
+            </div>
+
+            <div class="user-info-card">
+                <span>ROOM TYPE</span>
+                <h3 th:text="${room != null ? room.roomType : 'Not Available'}">
+                    Not Available
+                </h3>
+            </div>
+
+            <div class="user-info-card">
+                <span>ROOM STATUS</span>
+                <h3 th:text="${room != null ? 'Assigned' : 'Pending'}">
+                    Pending
+                </h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMPLAINT SECTION -->
+    <section class="modules" id="complaint-section">
+
+        <div class="section-title">
+            <span>SUPPORT</span>
+            <h2>Hostel Complaints</h2>
+            <p>Have a problem with your room or hostel facilities?</p>
+        </div>
+
+        <div class="service-panel">
+
+            <div class="service-icon">📝</div>
+
+            <div class="service-content">
+                <h3>Need Help?</h3>
+
+                <p>
+                    Use the complaint facility to report hostel-related
+                    problems and request assistance.
+                </p>
+            </div>
+
+            <a th:href="@{/api/auth/complaints}" class="service-button">
+                Manage Complaints →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEAVE INFORMATION -->
+    <section class="modules" id="leave-information">
+
+        <div class="section-title">
+            <span>PERMISSION</span>
+            <h2>Leave Management</h2>
+            <p>Submit a leave request and check its approval process.</p>
+        </div>
+
+        <div class="service-panel">
+
+            <div class="service-icon">🗓️</div>
+
+            <div class="service-content">
+                <h3>Apply for Leave</h3>
+
+                <p>
+                    Submit your leave dates, destination and reason.
+                    Your parent must approve the request before it
+                    moves to the admin for final approval.
+                </p>
+            </div>
+
+            <a th:href="@{/api/auth/leave}" class="service-button">
+                Apply / Check Status →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 UrbanNest Hostel Management. All rights reserved.</p>
+    </footer>
+
+</main>
+
+</body>
+</html>

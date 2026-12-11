@@ -1,0 +1,18 @@
+<aside class="sidebar un-admin-sidebar" th:fragment="adminSidebar(activePage)">
+  <div class="logo-section"><div class="logo">UN</div><div class="logo-text"><h2>UrbanNest</h2><p>Hostel Management</p></div></div>
+  <nav class="sidebar-nav">
+    <a th:href="@{/api/admin/dashboard}" class="nav-item" th:classappend="${activePage == 'dashboard' ? 'active' : ''}"><span class="nav-icon">🏠</span><span>Dashboard</span></a>
+    <a th:href="@{/api/admin/students}" class="nav-item" th:classappend="${activePage == 'students' ? 'active' : ''}"><span class="nav-icon">👨‍🎓</span><span>Students</span></a>
+    <a th:href="@{/api/admin/parents}" class="nav-item" th:classappend="${activePage == 'parents' ? 'active' : ''}"><span class="nav-icon">👨‍👩‍👧</span><span>Parents</span></a>
+    <a th:href="@{/api/admin/library}" class="nav-item" th:classappend="${activePage == 'library' ? 'active' : ''}"><span class="nav-icon">📚</span><span>Library</span></a>
+    <a th:href="@{/api/admin/rooms}" class="nav-item" th:classappend="${activePage == 'rooms' ? 'active' : ''}"><span class="nav-icon">🛏️</span><span>Rooms</span></a>
+    <a th:href="@{/api/admin/mess}" class="nav-item" th:classappend="${activePage == 'mess' ? 'active' : ''}"><span class="nav-icon">🍽️</span><span>Mess</span></a>
+    <a th:href="@{/api/admin/fees}" class="nav-item" th:classappend="${activePage == 'fees' ? 'active' : ''}"><span class="nav-icon">💰</span><span>Fees</span></a>
+    <a th:href="@{/api/admin/complaints}" class="nav-item" th:classappend="${activePage == 'complaints' ? 'active' : ''}"><span class="nav-icon">📝</span><span>Complaints</span></a>
+    <a th:href="@{/api/admin/leaves}" class="nav-item" th:classappend="${activePage == 'leaves' ? 'active' : ''}"><span class="nav-icon">📋</span><span>Leave Approvals</span></a>
+    <a th:href="@{/api/admin/laundry}" class="nav-item" th:classappend="${activePage == 'laundry' ? 'active' : ''}"><span class="nav-icon">🧺</span><span>Laundry</span></a>
+  </nav>
+  <div class="sidebar-bottom"><a th:href="@{/api/auth/dashboard}" class="back-user">← User Dashboard</a>
+    <form th:action="@{/api/auth/logout}" method="post"><button type="submit" class="logout">🚪 Logout</button></form>
+  </div>
+</aside>

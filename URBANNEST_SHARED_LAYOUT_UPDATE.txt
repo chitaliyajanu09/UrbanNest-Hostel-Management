@@ -1,0 +1,29 @@
+UrbanNest shared module layout update
+
+What changed:
+- Kept the existing Admin and User sidebar fragments and applied one shared layout layer to all Admin module pages and all User module pages.
+- Sidebars remain fixed; only the navigation list scrolls. Logout stays anchored at the bottom on desktop.
+- Standardized module title/header panels while preserving each page's existing title, subtitle, module content, and existing role color palette.
+- Removed redundant Back to Dashboard/navbar navigation where the persistent sidebar already provides navigation.
+- Kept the Admin Mess page-level "Mess" header and retained the inner Mess Menu heading as visually hidden for accessibility, preventing a duplicate visible title.
+- Did not alter Library module content, tabs, actions, data, or functionality.
+- Confirmed password toggle logic: initial closed-eye icon means hidden password; clicking shows the password and switches to open-eye icon; clicking again hides it and returns to closed-eye icon.
+
+Files primarily updated:
+- src/main/resources/static/css/sidebar-layout.css
+
+Existing shared fragments retained:
+- src/main/resources/templates/fragments/admin-sidebar.html
+- src/main/resources/templates/fragments/user-sidebar.html
+
+Validation:
+- Checked that all admin templates include the shared Admin sidebar fragment.
+- Checked that Dashboard, Library, Mess, Fees, Complaint, Leave, and Laundry User templates include the shared User sidebar fragment.
+- Maven build could not be run in this environment because Maven is not installed. Please import as Existing Maven Project in Eclipse, run Maven > Update Project, then Project > Clean.
+
+Follow-up layout correction:
+- Audited all 25 admin/user Thymeleaf templates in this project; each page contains its matching shared sidebar fragment and loads sidebar-layout.css.
+- Added final high-specificity overrides so legacy .layout/.dashboard-container wrappers cannot shift the fixed sidebar or double-offset main content.
+- Fixed User Library's legacy 260px main-content margin that caused excess blank space while preserving the library content and inner cards/tabs.
+- Sidebar nav lists scroll independently; logout remains pinned at the bottom on desktop. At mobile widths the navigation becomes horizontally scrollable.
+- Existing role-specific beige/brown palettes are preserved.

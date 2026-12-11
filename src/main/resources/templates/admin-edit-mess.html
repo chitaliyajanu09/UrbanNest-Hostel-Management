@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UrbanNest | Edit Mess Menu</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+
+    <style>
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: #49382c;
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            color: #8b7765;
+            font-size: 14px;
+        }
+
+        .form-card {
+            max-width: 850px;
+            background: #fffaf4;
+            border: 1px solid #eadfce;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #49382c;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 1px solid #eadfce;
+            border-radius: 8px;
+            background: #fff;
+            color: #49382c;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #a27b55;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .meal-title {
+            margin-top: 28px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eadfce;
+            color: #70543d;
+            font-size: 18px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .update-btn {
+            border: none;
+            background: #a27b55;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background: #896441;
+        }
+
+        .cancel-btn {
+            text-decoration: none;
+            background: #eadfce;
+            color: #49382c;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cancel-btn:hover {
+            background: #dfd0bd;
+        }
+
+        @media (max-width: 700px) {
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .update-btn,
+            .cancel-btn {
+                text-align: center;
+            }
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+<link rel="stylesheet" th:href="@{/css/sidebar-layout.css}">
+</head>
+
+
+<body class="un-admin-shell">
+
+<div class="admin-layout">
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <div th:replace="~{fragments/admin-sidebar :: adminSidebar('mess')}"></div>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <h1>Edit Mess Menu</h1>
+
+            <p>
+                Update breakfast, lunch and dinner menu.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             FORM
+        ========================== -->
+
+        <div class="form-card">
+
+            <form
+                th:action="@{/api/admin/mess/edit/{id}(id=${menu.id})}"
+                th:object="${menu}"
+                method="post">
+
+
+                <!-- DAY -->
+
+                <div class="form-group">
+
+                    <label for="day">
+                        Select Day
+                    </label>
+
+                    <select
+                        id="day"
+                        th:field="*{day}"
+                        required>
+
+                        <option value="">
+                            Select Day
+                        </option>
+
+                        <option value="Monday">
+                            Monday
+                        </option>
+
+                        <option value="Tuesday">
+                            Tuesday
+                        </option>
+
+                        <option value="Wednesday">
+                            Wednesday
+                        </option>
+
+                        <option value="Thursday">
+                            Thursday
+                        </option>
+
+                        <option value="Friday">
+                            Friday
+                        </option>
+
+                        <option value="Saturday">
+                            Saturday
+                        </option>
+
+                        <option value="Sunday">
+                            Sunday
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- MEALS -->
+
+                <h2 class="meal-title">
+                    🍽 Daily Meals
+                </h2>
+
+
+                <div class="form-row">
+
+
+                    <!-- BREAKFAST -->
+
+                    <div class="form-group">
+
+                        <label for="breakfast">
+                            Breakfast
+                        </label>
+
+                        <input
+                            type="text"
+                            id="breakfast"
+                            th:field="*{breakfast}"
+                            placeholder="e.g. Poha, Tea"
+                            required>
+
+                    </div>
+
+
+                    <!-- LUNCH -->
+
+                    <div class="form-group">
+
+                        <label for="lunch">
+                            Lunch
+                        </label>
+
+                        <input
+                            type="text"
+                            id="lunch"
+                            th:field="*{lunch}"
+                            placeholder="e.g. Dal, Rice, Roti, Sabji"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DINNER -->
+
+                <div class="form-group">
+
+                    <label for="dinner">
+                        Dinner
+                    </label>
+
+                    <input
+                        type="text"
+                        id="dinner"
+                        th:field="*{dinner}"
+                        placeholder="e.g. Roti, Sabji, Dal"
+                        required>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="update-btn">
+
+                        Update Menu
+
+                    </button>
+
+
+                    <a
+                        href="/api/admin/mess"
+                        class="cancel-btn">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

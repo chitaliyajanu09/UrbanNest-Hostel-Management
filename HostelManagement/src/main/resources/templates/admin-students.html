@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>UrbanNest | Students</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-dashboard.css}">
+
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+</head>
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar">
+
+    <div class="logo-section">
+
+        <div class="logo">
+            UN
+        </div>
+
+        <div class="logo-text">
+
+            <h2>UrbanNest</h2>
+
+            <p>Hostel Management</p>
+
+        </div>
+
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+        <a href="/api/admin/dashboard"
+           class="nav-item">
+
+            <span class="nav-icon">🏠</span>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <a href="/api/admin/students"
+           class="nav-item active">
+
+            <span class="nav-icon">👨‍🎓</span>
+
+            <span>Students</span>
+
+        </a>
+
+
+        <a href="/api/admin/library"
+           class="nav-item">
+
+            <span class="nav-icon">📚</span>
+
+            <span>Library</span>
+
+        </a>
+
+
+        <a href="/api/admin/rooms"
+           class="nav-item">
+
+            <span class="nav-icon">🛏️</span>
+
+            <span>Rooms</span>
+
+        </a>
+
+
+        <a href="/api/admin/mess"
+           class="nav-item">
+
+            <span class="nav-icon">🍽️</span>
+
+            <span>Mess</span>
+
+        </a>
+
+
+        <a href="/api/admin/fees"
+           class="nav-item">
+
+            <span class="nav-icon">💰</span>
+
+            <span>Fees</span>
+
+        </a>
+
+
+        <a href="/api/admin/complaints"
+           class="nav-item">
+
+            <span class="nav-icon">📝</span>
+
+            <span>Complaints</span>
+
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <a href="/api/admin/dashboard"
+           class="back-user">
+
+            ← Admin Dashboard
+
+        </a>
+
+
+        <a href="/api/auth/login"
+           class="logout">
+
+            🚪 Logout
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="main-content">
+
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div>
+
+            <h1>Students</h1>
+
+            <p>
+                Manage registered hostel students
+            </p>
+
+        </div>
+
+
+        <div class="admin-profile">
+
+            <div class="profile-icon">
+                A
+            </div>
+
+            <div>
+
+                <strong>Administrator</strong>
+
+                <small>
+                    UrbanNest Admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         STUDENTS CARD
+    ========================= -->
+
+    <section class="module-card"
+             style="display:block;">
+
+
+        <!-- CARD HEADER -->
+
+        <div style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+        ">
+
+            <div>
+
+                <h2>
+                    Registered Students
+                </h2>
+
+                <p style="
+                    color:#8b7d6b;
+                    font-size:13px;
+                    margin-top:5px;
+                ">
+
+                    Students registered in UrbanNest
+
+                </p>
+
+            </div>
+
+
+            <!-- TOTAL -->
+
+            <div style="
+                background:#f0e4d4;
+                padding:10px 15px;
+                border-radius:10px;
+                font-size:13px;
+            ">
+
+                Total:
+
+                <strong
+                    th:text="${#lists.size(students)}">
+
+                    0
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             TABLE
+        ========================= -->
+
+        <div style="overflow-x:auto;">
+
+            <table style="
+                width:100%;
+                border-collapse:collapse;
+                font-size:13px;
+            ">
+
+                <thead>
+
+                    <tr style="
+                        background:#f3eadf;
+                        text-align:left;
+                    ">
+
+                        <th style="padding:13px;">
+                            ID
+                        </th>
+
+                        <th style="padding:13px;">
+                            Full Name
+                        </th>
+
+                        <th style="padding:13px;">
+                            Email
+                        </th>
+
+                        <th style="padding:13px;">
+                            Mobile
+                        </th>
+
+                        <th style="padding:13px;">
+                            Room
+                        </th>
+
+                        <th style="padding:13px;">
+                            Role
+                        </th>
+
+                        <th style="
+                            padding:13px;
+                            text-align:center;
+                        ">
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <!-- =========================
+                         STUDENT ROW
+                    ========================= -->
+
+                    <tr th:each="student : ${students}"
+                        style="
+                            border-bottom:1px solid #e5d8c8;
+                        ">
+
+
+                        <!-- ID -->
+
+                        <td style="padding:13px;"
+                            th:text="${student.id}">
+
+                            1
+
+                        </td>
+
+
+                        <!-- NAME -->
+
+                        <td style="padding:13px;">
+
+                            <strong
+                                th:text="${student.fullName}">
+
+                                Student Name
+
+                            </strong>
+
+                        </td>
+
+
+                        <!-- EMAIL -->
+
+                        <td style="padding:13px;"
+                            th:text="${student.email}">
+
+                            student@gmail.com
+
+                        </td>
+
+
+                        <!-- MOBILE -->
+
+                        <td style="padding:13px;"
+                            th:text="${student.mobile}">
+
+                            9999999999
+
+                        </td>
+
+
+                        <!-- =========================
+                             ROOM
+                        ========================= -->
+
+                        <td style="padding:13px;">
+
+                            <!-- ROOM ASSIGNED -->
+
+                            <span
+                                th:if="${student.room != null}"
+                                th:text="${student.room.roomNumber}"
+                                style="
+                                    background:#e8dfd2;
+                                    color:#4d4035;
+                                    padding:6px 12px;
+                                    border-radius:20px;
+                                    font-size:11px;
+                                    font-weight:bold;
+                                ">
+
+                                101
+
+                            </span>
+
+
+                            <!-- ROOM NOT ASSIGNED -->
+
+                            <span
+                                th:if="${student.room == null}"
+                                style="
+                                    background:#f1dfd8;
+                                    color:#9b4937;
+                                    padding:6px 12px;
+                                    border-radius:20px;
+                                    font-size:11px;
+                                    font-weight:bold;
+                                ">
+
+                                Not Assigned
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- ROLE -->
+
+                        <td style="padding:13px;">
+
+                            <span
+                                th:text="${student.role}"
+                                style="
+                                    background:#eee3d4;
+                                    padding:5px 10px;
+                                    border-radius:20px;
+                                    font-size:11px;
+                                ">
+
+                                USER
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- =========================
+                             ACTION
+                        ========================= -->
+
+                        <td style="
+                            padding:13px;
+                            text-align:center;
+                            white-space:nowrap;
+                        ">
+
+
+                            <!-- VIEW -->
+
+                            <a
+                                th:href="@{/api/admin/students/view/{id}(id=${student.id})}"
+                                style="
+                                    text-decoration:none;
+                                    background:#e8dfd2;
+                                    color:#4d4035;
+                                    padding:7px 12px;
+                                    border-radius:7px;
+                                    display:inline-block;
+                                    margin-right:5px;
+                                ">
+
+                                👁 View
+
+                            </a>
+
+
+                            <!-- ASSIGN ROOM -->
+
+                            <a
+                                th:href="@{/api/admin/students/assign-room/{id}(id=${student.id})}"
+                                style="
+                                    text-decoration:none;
+                                    background:#ddd1c2;
+                                    color:#4d4035;
+                                    padding:7px 12px;
+                                    border-radius:7px;
+                                    display:inline-block;
+                                    margin-right:5px;
+                                ">
+
+                                🛏️ Assign Room
+
+                            </a>
+
+
+                            <!-- DELETE -->
+
+                            <form
+                                th:action="@{/api/admin/students/delete/{id}(id=${student.id})}"
+                                method="post"
+                                style="display:inline;"
+                                onsubmit="
+                                    return confirm(
+                                        'Are you sure you want to delete this student?'
+                                    );
+                                ">
+
+                                <button
+                                    type="submit"
+                                    style="
+                                        border:none;
+                                        background:#ead5d0;
+                                        color:#4d4035;
+                                        padding:7px 12px;
+                                        border-radius:7px;
+                                        cursor:pointer;
+                                    ">
+
+                                    🗑 Delete
+
+                                </button>
+
+                            </form>
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    <!-- =========================
+                         NO STUDENT
+                    ========================= -->
+
+                    <tr th:if="${#lists.isEmpty(students)}">
+
+                        <td
+                            colspan="7"
+                            style="
+                                text-align:center;
+                                padding:40px;
+                                color:#8b7d6b;
+                            ">
+
+                            👨‍🎓
+
+                            <br>
+                            <br>
+
+                            No students registered yet.
+
+                        </td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 UrbanNest Hostel Management
+        </p>
+
+    </footer>
+
+
+</main>
+
+</body>
+
+</html>

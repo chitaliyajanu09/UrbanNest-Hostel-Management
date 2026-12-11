@@ -1,0 +1,20 @@
+URBANNEST - SMS SETUP (MSG91 FLOW)
+
+The application uses the mobile numbers stored in the database:
+- Student number: users.mobile (entered during student registration)
+- Parent number: parent_accounts.mobile (entered while admin creates the parent account)
+
+SMS notifications are wired for fee creation/updates, complaint status updates, and leave request/approval updates. Parent leave-approval requests go to the linked parent's stored number.
+
+To enable actual SMS delivery:
+1. Create/configure an MSG91 account and complete the required Indian DLT registration, sender ID and template approvals.
+2. Create a MSG91 Flow template with a single text variable named var1. The template should be suitable for the notification text sent by the application. Use an approved template matching your DLT requirements.
+3. Set these environment variables on the computer/server running Spring Boot:
+   MSG91_ENABLED=true
+   MSG91_AUTH_KEY=your_MSG91_auth_key
+   MSG91_TEMPLATE_ID=your_approved_flow_template_id
+4. Restart the Spring Boot application.
+
+Do not put real API keys in source code, application.properties, GitHub, or chat. Keep MSG91_ENABLED=false until the account and approved template are ready. With SMS disabled, hostel actions still work and no SMS is sent.
+
+Note: MSG91 may require template variables/content to match the exact approved DLT template. Test with your own registered numbers before production use. The application logs only the last four digits of a recipient number.

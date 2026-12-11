@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>UrbanNest | Assign Room</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-dashboard.css}">
+
+    <style>
+
+        .assign-container {
+            max-width: 700px;
+            margin: 30px auto;
+        }
+
+        .assign-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .student-info {
+            background: #f5f0e8;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .student-info h2 {
+            margin-bottom: 10px;
+        }
+
+        .student-info p {
+            margin: 6px 0;
+            color: #75685b;
+        }
+
+        .form-group {
+            margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8cec1;
+            border-radius: 8px;
+            background: #fffdf9;
+            font-size: 15px;
+            color: #4d4035;
+        }
+
+        .assign-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #4d4035;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .assign-btn:hover {
+            background: #665548;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #4d4035;
+            font-weight: bold;
+        }
+
+        .room-option {
+            padding: 10px;
+        }
+
+        .error {
+            background: #f1dfd8;
+            color: #9b4937;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="/css/urbannest-polish.css">
+<link rel="stylesheet" th:href="@{/css/sidebar-layout.css}">
+</head>
+
+<body class="un-admin-shell">
+<div th:replace="~{fragments/admin-sidebar :: adminSidebar('students')}"></div>
+
+<main class="main-content">
+
+    <div class="assign-container">
+
+        <a href="/api/admin/students"
+           class="back-btn">
+
+            ← Back to Students
+
+        </a>
+
+
+        <div class="assign-card">
+
+            <h1>🛏️ Assign Room</h1>
+
+            <p style="
+                color:#8b7d6b;
+                margin-top:6px;
+                margin-bottom:25px;
+            ">
+
+                Assign a hostel room to this student.
+
+            </p>
+
+
+            <!-- STUDENT INFORMATION -->
+
+            <div class="student-info">
+
+                <h2
+                    th:text="${student.fullName}">
+                    Student Name
+                </h2>
+
+                <p>
+                    <strong>Email:</strong>
+
+                    <span th:text="${student.email}">
+                        student@gmail.com
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Mobile:</strong>
+
+                    <span th:text="${student.mobile}">
+                        9999999999
+                    </span>
+                </p>
+
+                <p>
+
+                    <strong>Current Room:</strong>
+
+                    <span th:if="${student.room != null}"
+                          th:text="${student.room.roomNumber}">
+
+                        101
+
+                    </span>
+
+                    <span th:if="${student.room == null}">
+
+                        Not Assigned
+
+                    </span>
+
+                </p>
+
+            </div>
+
+
+            <!-- FULL ROOM ERROR -->
+
+            <div class="error"
+                 th:if="${param.error != null and param.error[0] == 'full'}">
+
+                ❌ This room is already full.
+                Please select another room.
+
+            </div>
+
+
+            <!-- ASSIGN FORM -->
+
+            <form
+                th:action="@{/api/admin/students/assign-room/{id}(id=${student.id})}"
+                method="post">
+
+
+                <div class="form-group">
+
+                    <label for="room">
+
+                        Select Room
+
+                    </label>
+
+
+                    <select id="room"
+                            name="roomId"
+                            required>
+
+                        <option value="">
+
+                            Select a room
+
+                        </option>
+
+
+                        <option
+                            th:each="room : ${rooms}"
+                            th:value="${room.id}"
+                            th:text="${'Room ' + room.roomNumber + ' - '
+                                      + room.roomType + ' - Available Beds: '
+                                      + room.availableBeds}"
+                            th:disabled="${room.availableBeds <= 0}">
+
+                            Room 101 - Double - Available Beds: 1
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="assign-btn">
+
+                    🛏️ Assign Room
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>
